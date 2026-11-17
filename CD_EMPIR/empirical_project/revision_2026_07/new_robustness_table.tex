@@ -1,0 +1,42 @@
+
+\begingroup
+\centering
+\begin{tabular}{lccccc}
+   \tabularnewline \midrule \midrule
+   Dependent Variables: & \multicolumn{2}{c}{lfp} & emp & \multicolumn{2}{c}{lfp}\\
+                                          & Age 25-50       & True childless  & Employment      & Child<6         & Excl. 2020 \\   
+   Model:                                 & (1)             & (2)             & (3)             & (4)             & (5)\\  
+   \midrule
+   \emph{Variables}\\
+   has\_young\_child                      & -0.1363$^{***}$ & -0.0764$^{***}$ & -0.0934$^{***}$ &                 & -0.0983$^{***}$\\   
+                                          & (0.0052)        & (0.0049)        & (0.0047)        &                 & (0.0052)\\   
+   has\_young\_child $\times$ acute       & 0.0134$^{**}$   & 0.0103$^{*}$    & 0.0208$^{***}$  &                 &   \\   
+                                          & (0.0061)        & (0.0056)        & (0.0056)        &                 &   \\   
+   has\_young\_child $\times$ reopen      & 0.0092$^{*}$    & 0.0026          & 0.0055          &                 & 0.0051\\   
+                                          & (0.0050)        & (0.0050)        & (0.0053)        &                 & (0.0053)\\   
+   has\_young\_child $\times$ recovery    & 0.0163$^{***}$  & 0.0163$^{***}$  & 0.0171$^{***}$  &                 & 0.0166$^{***}$\\   
+                                          & (0.0046)        & (0.0045)        & (0.0041)        &                 & (0.0042)\\   
+   child\_u6                              &                 &                 &                 & -0.0871$^{***}$ &   \\   
+                                          &                 &                 &                 & (0.0047)        &   \\   
+   child\_u6 $\times$ acute               &                 &                 &                 & 0.0086$^{*}$    &   \\   
+                                          &                 &                 &                 & (0.0051)        &   \\   
+   child\_u6 $\times$ reopen              &                 &                 &                 & 0.0028          &   \\   
+                                          &                 &                 &                 & (0.0048)        &   \\   
+   child\_u6 $\times$ recovery            &                 &                 &                 & 0.0165$^{***}$  &   \\   
+                                          &                 &                 &                 & (0.0040)        &   \\   
+   \midrule
+   \emph{Fixed-effects}\\
+   statefip\_f                            & Yes             & Yes             & Yes             & Yes             & Yes\\  
+   date                                   & Yes             & Yes             & Yes             & Yes             & Yes\\  
+   \midrule
+   \emph{Fit statistics}\\
+   Observations                           & 1,501,875       & 1,812,684       & 2,719,212       & 2,719,212       & 2,336,297\\  
+   R$^2$                                  & 0.071           & 0.076           & 0.071           & 0.068           & 0.068\\  
+   Within R$^2$                           & 0.065           & 0.071           & 0.064           & 0.062           & 0.063\\  
+   \midrule \midrule
+   \multicolumn{6}{l}{\emph{Clustered (statefip\_f) standard-errors in parentheses}}\\
+   \multicolumn{6}{l}{\emph{Signif. Codes: ***: 0.01, **: 0.05, *: 0.1}}\\
+\end{tabular}
+\par\endgroup
+
+

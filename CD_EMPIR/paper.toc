@@ -1,0 +1,64 @@
+\contentsline {section}{\numberline {1}Introduction}{4}{section.1}%
+\contentsline {section}{\numberline {2}Related Literature}{5}{section.2}%
+\contentsline {subsection}{\numberline {2.1}The She-Cession Hypothesis}{5}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Empirical Confirmation in the United States}{6}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Cross-Country Evidence and the Short-Lived Narrative}{7}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}Remote Work and the Long-Run Recovery}{7}{subsection.2.4}%
+\contentsline {subsection}{\numberline {2.5}The Contribution of This Paper}{7}{subsection.2.5}%
+\contentsline {section}{\numberline {3}Data}{8}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Source and Coverage}{8}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Period Definition}{9}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Variable Construction}{10}{subsection.3.3}%
+\contentsline {paragraph}{Outcome.}{10}{section*.3}%
+\contentsline {paragraph}{Treatment.}{10}{section*.4}%
+\contentsline {paragraph}{Comparison group.}{10}{section*.5}%
+\contentsline {paragraph}{Controls.}{11}{section*.6}%
+\contentsline {paragraph}{Marital status.}{11}{section*.7}%
+\contentsline {paragraph}{Pre-COVID treatment (endogeneity check).}{11}{section*.8}%
+\contentsline {subsection}{\numberline {3.4}Summary Statistics}{11}{subsection.3.4}%
+\contentsline {subsection}{\numberline {3.5}Descriptive Analysis}{12}{subsection.3.5}%
+\contentsline {section}{\numberline {4}Empirical Strategy}{13}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Research Design}{13}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Estimation Equation}{14}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Identification: Parallel Trends and the Event Study}{15}{subsection.4.3}%
+\contentsline {section}{\numberline {5}Main Results}{16}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Phase DiD Estimates}{16}{subsection.5.1}%
+\contentsline {paragraph}{Simple DiD (Column~1).}{17}{section*.13}%
+\contentsline {paragraph}{Phase DiD (Column~2).}{17}{section*.14}%
+\contentsline {subparagraph}{Acute (Apr--Dec 2020).}{17}{section*.15}%
+\contentsline {subparagraph}{Reopen (2021).}{18}{section*.16}%
+\contentsline {subparagraph}{Recovery (2022--2024).}{18}{section*.17}%
+\contentsline {subsection}{\numberline {5.2}Heterogeneity by Marital Status}{19}{subsection.5.2}%
+\contentsline {section}{\numberline {6}Endogeneity and Validity Checks}{20}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Fertility Endogeneity}{20}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Pre-COVID Treatment Fix}{21}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Pre-Trends, Placebo Cutoffs, and Secular Convergence}{22}{subsection.6.3}%
+\contentsline {paragraph}{(i) Joint pre-trend test.}{22}{section*.19}%
+\contentsline {paragraph}{(ii) Placebo cutoffs.}{23}{section*.20}%
+\contentsline {paragraph}{(iii) Dropping 2018 from the baseline.}{23}{section*.22}%
+\contentsline {paragraph}{(iv) Mother-specific linear trend.}{24}{section*.23}%
+\contentsline {paragraph}{Interpretation.}{24}{section*.25}%
+\contentsline {subsection}{\numberline {6.4}Falsification: Fathers of Young Children}{25}{subsection.6.4}%
+\contentsline {section}{\numberline {7}Robustness Checks}{26}{section.7}%
+\contentsline {paragraph}{Comparison-group composition (Columns 1--2).}{27}{section*.28}%
+\contentsline {paragraph}{Age restriction (Column 3).}{27}{section*.29}%
+\contentsline {paragraph}{Employment outcome (Column 4).}{27}{section*.30}%
+\contentsline {paragraph}{Treatment threshold and shock year (Columns 5--6).}{28}{section*.31}%
+\contentsline {section}{\numberline {8}Mechanism Test: WFH Feasibility}{28}{section.8}%
+\contentsline {subsection}{\numberline {8.1}WFH Feasibility: Concept and Classification}{28}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}Why a Direct Test Is Necessary}{29}{subsection.8.2}%
+\contentsline {subsection}{\numberline {8.3}Identifying Variation and Proxy Construction}{29}{subsection.8.3}%
+\contentsline {subsection}{\numberline {8.4}Results}{30}{subsection.8.4}%
+\contentsline {subsection}{\numberline {8.5}Direct Evidence on Telework}{32}{subsection.8.5}%
+\contentsline {section}{\numberline {9}Discussion}{33}{section.9}%
+\contentsline {subsection}{\numberline {9.1}What Drives the She-Convergence?}{33}{subsection.9.1}%
+\contentsline {subsection}{\numberline {9.2}Policy Implications}{34}{subsection.9.2}%
+\contentsline {subsection}{\numberline {9.3}Limitations}{34}{subsection.9.3}%
+\contentsline {paragraph}{Cross-sectional data.}{34}{section*.34}%
+\contentsline {paragraph}{Treatment variable definition.}{34}{section*.35}%
+\contentsline {paragraph}{Parallel trends assumption.}{35}{section*.36}%
+\contentsline {paragraph}{Mechanism.}{35}{section*.37}%
+\contentsline {paragraph}{Comparison group composition.}{35}{section*.38}%
+\contentsline {paragraph}{Temporal scope of the endogeneity check.}{35}{section*.39}%
+\contentsline {section}{\numberline {10}Conclusion}{36}{section.10}%
+\contentsline {section}{Appendix: All Regression Specifications}{40}{section*.42}%

@@ -1,0 +1,36 @@
+
+\begingroup
+\centering
+\begin{tabular}{lccc}
+   \tabularnewline \midrule \midrule
+   Dependent Variable: & \multicolumn{3}{c}{lfp}\\
+                                          & All             & Married         & College \\   
+   Model:                                 & (1)             & (2)             & (3)\\  
+   \midrule
+   \emph{Variables}\\
+   has\_young\_child                      & -0.0989$^{***}$ & -0.1736$^{***}$ & -0.1277$^{***}$\\   
+                                          & (0.0051)        & (0.0063)        & (0.0065)\\   
+   has\_young\_child $\times$ acute       & 0.0087          & 0.0228$^{***}$  & 0.0142\\   
+                                          & (0.0063)        & (0.0072)        & (0.0101)\\   
+   has\_young\_child $\times$ reopen      & 0.0008          & 0.0151          & 0.0223$^{*}$\\   
+                                          & (0.0088)        & (0.0090)        & (0.0131)\\   
+   has\_young\_child $\times$ recovery    & 0.0092          & 0.0182          & 0.0245\\   
+                                          & (0.0109)        & (0.0141)        & (0.0155)\\   
+   has\_young\_child $\times$ t\_m        & 0.0001          & 0.0002          & 0.0003\\   
+                                          & (0.0002)        & (0.0002)        & (0.0003)\\   
+   \midrule
+   \emph{Fixed-effects}\\
+   statefip\_f                            & Yes             & Yes             & Yes\\  
+   date                                   & Yes             & Yes             & Yes\\  
+   \midrule
+   \emph{Fit statistics}\\
+   Observations                           & 2,719,212       & 1,410,284       & 1,030,168\\  
+   R$^2$                                  & 0.068           & 0.076           & 0.033\\  
+   Within R$^2$                           & 0.063           & 0.067           & 0.028\\  
+   \midrule \midrule
+   \multicolumn{4}{l}{\emph{Clustered (statefip\_f) standard-errors in parentheses}}\\
+   \multicolumn{4}{l}{\emph{Signif. Codes: ***: 0.01, **: 0.05, *: 0.1}}\\
+\end{tabular}
+\par\endgroup
+
+

@@ -1,0 +1,15 @@
+
+# Migration: machine-local environments and credentials
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+.Rproj.user/
+.env
+.env.local
+.DS_Store
+desktop.ini
+
+CD_EMPIR/data_empir/cps_*.csv
+CD_EMPIR/data_empir/cps_*.csv.gz

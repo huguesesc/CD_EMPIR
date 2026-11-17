@@ -1,0 +1,32 @@
+
+\begingroup
+\centering
+\begin{tabular}{lccc}
+   \tabularnewline \midrule \midrule
+   Dependent Variables: & \multicolumn{2}{c}{tele\_any} & tele\_hrs\\
+                                         & Any telework   & Any telework x college & Hours | teleworking \\   
+   Model:                                & (1)            & (2)                    & (3)\\  
+   \midrule
+   \emph{Variables}\\
+   has\_young\_child                     & 0.0399$^{***}$ & 0.0339$^{***}$         & -0.3843$^{**}$\\   
+                                         & (0.0048)       & (0.0063)               & (0.1865)\\   
+   college                               &                & 0.3103$^{***}$         &   \\   
+                                         &                & (0.0089)               &   \\   
+   has\_young\_child $\times$ college    &                & 0.0120                 &   \\   
+                                         &                & (0.0086)               &   \\   
+   \midrule
+   \emph{Fixed-effects}\\
+   statefip\_f                           & Yes            & Yes                    & Yes\\  
+   date                                  & Yes            & Yes                    & Yes\\  
+   \midrule
+   \emph{Fit statistics}\\
+   Observations                          & 551,983        & 551,983                & 121,673\\  
+   R$^2$                                 & 0.091          & 0.091                  & 0.021\\  
+   Within R$^2$                          & 0.074          & 0.074                  & 0.008\\  
+   \midrule \midrule
+   \multicolumn{4}{l}{\emph{Clustered (statefip\_f) standard-errors in parentheses}}\\
+   \multicolumn{4}{l}{\emph{Signif. Codes: ***: 0.01, **: 0.05, *: 0.1}}\\
+\end{tabular}
+\par\endgroup
+
+

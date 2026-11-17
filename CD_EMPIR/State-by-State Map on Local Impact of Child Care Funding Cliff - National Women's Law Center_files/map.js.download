@@ -1,0 +1,680 @@
+jQuery(function ($) {
+
+    var $window = $(window);
+
+    var states = {
+        AL: { $tooltip: null, name: 'Alabama' },
+        AK: { $tooltip: null, name: 'Alaska' },
+        AR: { $tooltip: null, name: 'Arkansas' },
+        AZ: { $tooltip: null, name: 'Arizona' },
+        CA: { $tooltip: null, name: 'California' },
+        CO: { $tooltip: null, name: 'Colorado' },
+        CT: { $tooltip: null, name: 'Connecticut' },
+        DC: { $tooltip: null, name: 'Washington DC' },
+        DE: { $tooltip: null, name: 'Delaware' },
+        FL: { $tooltip: null, name: 'Florida' },
+        GA: { $tooltip: null, name: 'Georgia' },
+        HI: { $tooltip: null, name: 'Hawaii' },
+        ID: { $tooltip: null, name: 'Idaho' },
+        IL: { $tooltip: null, name: 'Illinois' },
+        IN: { $tooltip: null, name: 'Indiana' },
+        IA: { $tooltip: null, name: 'Iowa' },
+        KS: { $tooltip: null, name: 'Kansas' },
+        KY: { $tooltip: null, name: 'Kentucky' },
+        LA: { $tooltip: null, name: 'Louisiana' },
+        ME: { $tooltip: null, name: 'Maine' },
+        MD: { $tooltip: null, name: 'Maryland' },
+        MA: { $tooltip: null, name: 'Massachusetts' },
+        MI: { $tooltip: null, name: 'Michigan' },
+        MN: { $tooltip: null, name: 'Minnesota' },
+        MS: { $tooltip: null, name: 'Mississippi' },
+        MO: { $tooltip: null, name: 'Missouri' },
+        MT: { $tooltip: null, name: 'Montana' },
+        NE: { $tooltip: null, name: 'Nebraska' },
+        NV: { $tooltip: null, name: 'Nevada' },
+        NH: { $tooltip: null, name: 'New Hampshire' },
+        NJ: { $tooltip: null, name: 'New Jersey' },
+        NM: { $tooltip: null, name: 'New Mexico' },
+        NY: { $tooltip: null, name: 'New York' },
+        NC: { $tooltip: null, name: 'North Carolina' },
+        ND: { $tooltip: null, name: 'North Dakota' },
+        OH: { $tooltip: null, name: 'Ohio' },
+        OK: { $tooltip: null, name: 'Oklahoma' },
+        OR: { $tooltip: null, name: 'Oregon' },
+        PA: { $tooltip: null, name: 'Pennsylvania' },
+        RI: { $tooltip: null, name: 'Rhode Island' },
+        SC: { $tooltip: null, name: 'South Carolina' },
+        SD: { $tooltip: null, name: 'South Dakota' },
+        TN: { $tooltip: null, name: 'Tennessee' },
+        TX: { $tooltip: null, name: 'Texas' },
+        UT: { $tooltip: null, name: 'Utah' },
+        VT: { $tooltip: null, name: 'Vermont' },
+        VA: { $tooltip: null, name: 'Virginia' },
+        WA: { $tooltip: null, name: 'Washington' },
+        WV: { $tooltip: null, name: 'West Virginia' },
+        WI: { $tooltip: null, name: 'Wisconsin' },
+        WY: { $tooltip: null, name: 'Wyoming' }
+    };
+
+    $('div.interactivemap').each(function (i) {
+
+        var $map = $(this);
+        var map_type = $('[data-map-type]').data('map-type');
+        var map_url = $('[data-map-url]').data('map-url');
+
+        var $svg = $('.interactivemap-svg', $map);
+        var $select = $('.interactivemap-select', $map);
+
+        var $key = $('.interactivemap-key', $map);
+        var $keyTitle = $('.interactivemap-key-title', $map);
+        var $keyList = $('.interactivemap-key-list', $map);
+
+        var $tooltip = $('.interactivemap-tooltip', $map);
+        var $tooltipTitle = $('.interactivemap-tooltip-title', $tooltip);
+        var $tooltipNoData = $('.interactivemap-tooltip-nodata', $tooltip);
+        var $tooltipData = $('.interactivemap-tooltip-data', $tooltip);
+        var $tooltipDataTbody = $('> tbody', $tooltipData);
+
+        var $toolTipClose = $('.interactivemap-tooltip-close');
+
+        var mapData = $map.data('map'); // Apparently jQuery's .data() method automatically unserializes JSON. Who knew?
+
+        console.log(mapData);
+
+        //set initial hover default variable
+        var hoverHighlight = false;
+
+        //close tooltip
+        $toolTipClose.click(function(e){
+            $(this).parent().removeClass('open');
+        });
+
+        $(window).resize( function(){
+            $tooltip.removeClass('open').css('display', 'none');
+        });
+
+
+        if(map_type === 'hover_map'){
+
+            populateSelect();
+            applyInitialShading(mapData.shadingData[0]);
+
+
+            /**
+             * When the dropdown is changed on the mobile view, update the tooltip
+             */
+            $select.change(function (e) {
+                populateMapFromSelect();
+            });
+
+
+
+            /**
+             * When the cursor mouseovers a state, update the tooltip
+             */
+
+            // $svg.mouseover('path', function (e) {
+            $('path[id]', $svg).mouseenter(function (e) {
+                var $path = $(e.target);
+                var stateAbbr = getPathStateAbbr($path);
+                if(hoverHighlight){
+                    $($path).attr('fill', '#3cbfaf');
+                }
+                if (stateAbbr !== null) {
+                    populateTooltip(stateAbbr);
+                    $tooltip.show();
+                    positionTooltip(e.offsetX, e.offsetY);
+
+                }
+            });
+
+            /**
+             * When the mouse is moved over the SVG, reposition the tooltip
+             */
+            $svg.mousemove(function (e) {
+                if ($tooltip.is(':visible')) {
+                    positionTooltip(e.offsetX, e.offsetY);
+                }
+            });
+
+            /**
+             * When the cursor mouseouts a state, hide the tooltip
+             */
+            // $svg.mouseout('path', function (e) {
+            $('path[id]', $svg).mouseleave(function (e) {
+                var $path = $(e.target);
+                var stateAbbr = getPathStateAbbr($path);
+                if(hoverHighlight){
+                    $($path).attr('fill', '#363B74');
+                }
+                if (stateAbbr !== null) {
+                    $tooltip.hide();
+                }
+            });
+
+        }
+
+        if(map_type === 'click_map'){
+            /**
+             * When the cursor mouseovers a state, update the tooltip
+             */
+
+            $('path[id]', $svg).mouseenter(function (e) {
+                var $path = $(e.target);
+                var stateAbbr = getPathStateAbbr($path);
+                $($path).attr('fill', '#3cbfaf');
+            });
+            $('path[id]', $svg).mouseleave(function (e) {
+                var $path = $(e.target);
+                $($path).attr('fill', '#363B74');
+            });
+
+            // $svg.mouseover('path', function (e) {
+                $('path[id]', $svg).click(function (e) {
+                    var $path = $(e.target);
+                    var stateAbbr = getPathStateAbbr($path);
+                    if (stateAbbr !== null) {
+                        populateTooltip(stateAbbr);
+                        $tooltip.show();
+                        position_map_tooltip(e);
+                    }
+
+                });
+
+                /**
+                 * When the mouse is moved over the SVG, reposition the tooltip
+                 */
+                // $svg.mousemove(function (e) {
+                //     if ($tooltip.is(':visible')) {
+                //         positionTooltip(e.offsetX, e.offsetY);
+                //     }
+                // });
+
+                /**
+                 * When the cursor mouseouts a state, hide the tooltip
+                 */
+                // $svg.mouseout('path', function (e) {
+                $('path[id]', $svg).blur(function (e) {
+                    var $path = $(e.target);
+                    $($path).attr('fill', '#363B74');
+                });
+        }
+
+        /**
+         * When the window is resized, adjust things
+         */
+        $window.resize(function (e) {
+            $window.removeData('width');
+            $map.removeData('offsetLeft');
+            $tooltip.removeData('outerWidth');
+            // if ($select.is(':visible')) {
+            //     populateTooltipFromSelect();
+            // } else {
+            //     $tooltip.hide();
+            // }
+        });
+
+        function position_map_tooltip(e){
+            // Get the offset and width values of the map container.
+            var offset = $("#container-map").offset();
+            var relativeX = (e.pageX - offset.left);
+            var relativeY = (e.pageY - offset.top);
+            var container_width = $("#container-map").outerWidth(); //- 96 woudl keep it in the container
+
+            // Offset the position values so that the tooltip appears center-aligned to the cursor, and above the cursor.
+            tooltip_width = jQuery($tooltip).outerWidth();
+            tooltip_height = jQuery($tooltip).outerHeight();
+            tooltipX = relativeX - ((tooltip_width / 2) + 45);
+            tooltipY = relativeY - (tooltip_height + 80); // The 16 is the height of the triangle
+
+            // This checks to see if a tooltip would be placed off the right side of the screen, and alters the value for tooltipX accordingly.
+            // It checks if the X position of the tooltip plus its width is more than the width of the container. If it is, then that means the tooltip if offscreen. So the width that has gone offscreen is subtracted from  tooltipX (the X position).
+
+
+            if( (tooltipX + tooltip_width) > container_width ){
+
+                tooltip_offscreen_difference = (tooltipX + tooltip_width) - container_width;
+
+
+                tooltipX = tooltipX - tooltip_offscreen_difference - 48;
+
+            }
+
+            // This is the same as above, but for when the tooltip goes off the LEFT side of the screen (which is a bit less complex).
+            if( tooltipX < 0 ){
+                tooltipX = 0;
+            }
+
+
+            // Add the above values to create the translate3d() rule, and add the 'open' class to the tooltip.
+            translate = '-webkit-transform: translate3d('+tooltipX+'px, '+tooltipY+'px, 0); '+
+                           '-moz-transform: translate3d('+tooltipX+'px, '+tooltipY+'px, 0); '+
+                            '-ms-transform: translate3d('+tooltipX+'px, '+tooltipY+'px, 0); '+
+                                'transform: translate3d('+tooltipX+'px, '+tooltipY+'px, 0);';
+
+            jQuery($tooltip).attr( 'style', translate ).addClass('open');
+
+            // Position the tooltip to the mouse cursor.
+            // if( click_event ){
+            //     position_map_tooltip(click_event);
+            // } else {
+            //     jQuery('#tooltip-map').addClass('open');
+            // }
+            setTimeout(function(){
+                var top = jQuery(window).scrollTop();
+                var newTop =  jQuery($tooltip).offset().top-jQuery('#header').outerHeight()-50;
+                if ( top > newTop ) {
+                    jQuery('body,html').animate({
+                        'scrollTop': jQuery($tooltip).offset().top-jQuery('#header').outerHeight()-50
+                    })
+                }
+            }, 300)
+
+        } // END position_map_tooltip(e)
+
+        function populateSelect() {
+
+            if(mapData.shadingData.length <= 1){
+                return;
+            }
+
+            //need to get the appropriate labels for each
+            $.each(mapData.shadingData, function (index, dataSet) {
+
+                //check that there is matching key in csv data
+                if(mapData.csvData.data_set[dataSet.name]){
+                    var option = '<option value="' + escapeHTML(index) + '">' + escapeHTML(dataSet.dropdown_title ? dataSet.dropdown_title : dataSet.name) + '</option>';
+                    $select.append($(option));
+
+                }
+            });
+
+            if(mapData.shadingData[0].name){
+                $('.interactivemap-title').text(mapData.shadingData[0].map_title ? mapData.shadingData[0].map_title : mapData.shadingData[0].name).css('display', 'block');
+            }
+
+            $select.show();
+
+        }
+
+        function applyInitialShading(dataSet) {
+
+            var dimensionIndex = getShadingDimensionIndex(dataSet);
+
+            if(dimensionIndex < 0 ){
+                //set map name anyway
+                var title = mapData.shadingData[0].map_title ? mapData.shadingData[0].map_title : dataSet.name;
+                $('.interactivemap-title').text(dataSet.name).show();
+                //set hover color default if no shading keys set
+                hoverHighlight = true;
+                return;
+            }
+
+            if (dimensionIndex === null ) {
+                // nothing to do here
+                return;
+            }
+
+            populateShadingKey(dataSet, dimensionIndex);
+            $key.show();
+
+            shadeStates(dataSet, dimensionIndex);
+
+        }
+
+        function applyShading() {
+
+            var dataSetNum = $select.val(),
+            dataSet = mapData.shadingData[dataSetNum];
+
+            var dimensionIndex = getShadingDimensionIndex(dataSet);
+
+            if(dimensionIndex >= 1){
+                hoverHighlight = false;
+            }
+
+            if (dimensionIndex < 0) {
+                // nothing to do here
+                return;
+            }
+
+            populateShadingKey(dataSet, dimensionIndex);
+            $key.show();
+
+            shadeStates(dataSet, dimensionIndex);
+
+        }
+
+
+        /**
+         * Returns the index of the dimension that corresponds to the
+         * shadingColumn (if there *is* a shadingColumn).
+         */
+        function getShadingDimensionIndex(dataSet) {
+
+            var dimensionIndex = null;
+
+
+            if (
+                dataSet.columns.shadingColumn !== null
+                // && typeof mapData.csvData.dimensions[mapData.columns[colNumber].shadingColumn - 2] !== 'undefined'
+            ) {
+                // Minus 1 because the user-entered value is 1-based, but we need zero-based
+                // And minus *another* 1 because we're not counting the "State" column
+                dimensionIndex = dataSet.columns.shadingColumn - 2;
+            }
+
+
+            return dimensionIndex;
+
+        }
+
+        function populateShadingKey(dataSet, dimensionIndex) {
+
+            var listHtml = '';
+            var dimension = mapData.csvData.data_set[dataSet.name].dimensions[dimensionIndex];
+
+            if(dimension){
+                $keyTitle.html(dimension.label);
+
+                $.each( mapData.shadingData, function(j , shadingData){
+                    if (shadingData.name === dataSet.name){
+
+                        var label,
+                        $this = $(this),
+                        column = $this[0].columns;
+
+                        $.each(column.shadingKeys, function (i, shadingKey) {
+                            // If the user specified a label, then use it.
+                            // Otherwise, auto-generate one.
+                            if (shadingKey.label) {
+                                label = shadingKey.label;
+                            } else {
+                                label = shadingKey.min_value + ' \u2013 ' + shadingKey.max_value; // 2013 is an en-dash
+                            }
+
+                            listHtml += '<div class="interactivemap-key-item">';
+                            listHtml += '<div class="interactivemap-key-swatch" style="background-color: ' + escapeHTML(shadingKey.color) + '"></div>';
+                            listHtml += '<div class="interactivemap-key-label">' + escapeHTML(label) + '</div>';
+                            listHtml += '</div>';
+
+                        });
+
+                    }
+
+                });
+            }
+
+
+
+            $keyList.html(listHtml);
+
+        }
+
+
+        function shadeStates(dataSet, dimensionIndex) {
+
+            var dimension = mapData.csvData.data_set[dataSet.name].dimensions[dimensionIndex];
+            var shadingIndex;
+
+            $.each(mapData.shadingData, function(index, data){
+                if (dataSet.name === data.name){
+                    shadingIndex = index;
+                }
+            });
+
+            $.each(states, function (stateAbbr, stateName) {
+
+                var color = '#787878'; // default to gray
+                // var stateRow = mapData.csvData.data_set[dataSet.name].rows[state];
+                var stateRow = getStateRow(dataSet, stateAbbr);
+                var value;
+
+                if (stateRow !== null) {
+
+                    value = stateRow[dimensionIndex];
+
+                    if (value !== null && value !== '') {
+
+                        // iterate over the shadingKeys until we find one that matches
+                        $.each(mapData.shadingData[shadingIndex].columns.shadingKeys, function (i, shadingKey) {
+
+                            if (valueFitsShadingKey(value, shadingKey)) {
+
+                                color = shadingKey.color;
+                                return false; // break out of the .each() loop
+                            }
+
+                        });
+
+                    }
+
+                }
+
+                // Find the path element for this state within the SVG, and colorize it
+                // A couple of states (DC and RI) have two paths - the second is a zoomed-in version appended with "_1_".
+                var $path = $('path#' + stateAbbr + ', path#' + stateAbbr + '_1_', $svg);
+                $path.attr('fill', color);
+
+            });
+
+        }
+
+        function valueFitsShadingKey(value, shadingKey) {
+
+            // Remove all characters other than numbers, periods, and hyphens, and convert to a number.
+            // (In other words, convert "$123.45" and "-47%" to 123.45 and -47.)
+            var sanitizedValue = parseFloat(value.replace(/[^0-9]/g, ''));
+            var shadingKeyMin = parseFloat(shadingKey.min_value.replace(/[^0-9]/g, ''));
+            var shadingKeyMax = parseFloat(shadingKey.max_value.replace(/[^0-9]/g, ''));
+            console.log(value, sanitizedValue );
+            console.log(shadingKey.min_value, shadingKeyMin );
+            console.log(shadingKey.max_value, shadingKeyMax );
+
+            return sanitizedValue >= shadingKeyMin && sanitizedValue < shadingKeyMax;
+
+        }
+
+        function populateMapFromSelect() {
+            var colNum = $select.val();
+
+            //if label is equal what already exists, don't do anything, otherwise choose different column
+
+            //get title
+            if(mapData.shadingData[colNum].name){
+                $('.interactivemap-title').text(mapData.shadingData[colNum].map_title ? mapData.shadingData[colNum].map_title : mapData.shadingData[colNum].name);
+            }
+
+            applyShading(colNum);
+        }
+
+
+        /**
+         * Populate the $tooltip with data for the specified state.
+         */
+        function populateTooltip(stateAbbr) {
+
+            var dataSetNum = $select.val() ? $select.val() : 0,
+            dataSet = mapData.shadingData[dataSetNum],
+            name = dataSet.name;
+
+            if(map_type === 'click_map'){
+                toolTip = mapData.click_map_tooltip;
+            } else{
+                toolTip = mapData.shadingData[dataSetNum].tooltip;
+            }
+
+            var words = toolTip.split(/\s+/);
+
+            //parse out substrings in curly brackets
+            var columns = [];
+            for (var i = 0; i < words.length; i++) {
+                if(words[i].match(/{.+?}/g || [])){
+                    //get associated column with each one
+                    var column = words[i].replace( /\D/g, ''),
+                    indexedColumn = parseInt(column) - 1;
+                    columns.push(indexedColumn);
+                }
+            }
+
+            //get the data associated with that column
+            var replacements = [];
+            for (var j = 0; j < columns.length; j++) {
+                var columnData = columns[j];
+                var replacement = mapData.csvData.data_set[name].rows[stateAbbr][columnData];
+                replacements.push(replacement);
+            }
+
+            //loop through once more, if encounter word again, replace it this time
+            var count = 0;
+            for (var k = 0; k < words.length; k++) {
+                if(words[k].match(/{.+?}/g || [])){
+                    words[k] = words[k].replace(/{.+?}/, replacements[count]);
+                    count++;
+                }
+            }
+
+            var newToolTip = words.join(' ');
+
+            // Populate title
+            if(map_type === 'hover_map'){
+                $tooltipTitle.html(states[stateAbbr].name);
+            }
+
+            var state_page_link = map_url+'/state/'+states[stateAbbr].name.toLowerCase().replace(' ','-');
+
+            if(map_type === 'click_map'){
+                $tooltipTitle.html('<a class="interactivemap-tooltip-title-link" href="'+state_page_link+'">'+states[stateAbbr].name+'<span class="interactivemap-tooltip-chevron"></span></a>');
+            }
+
+            var row = '<tr><td>';
+
+            if(newToolTip){
+                row += newToolTip;
+            } else{
+                row += 'No data available.'
+            }
+
+            if(map_type === 'click_map'){
+                row += '<p class="interactivemap-tooltip-body-link"><a href="'+state_page_link+'"> See '+states[stateAbbr].name+' Figures<a/></p>';
+            }
+
+            row += '</td></tr>';
+
+            $tooltipDataTbody.html($(row));
+
+        }
+
+        function positionTooltip(cursorOffsetX, cursorOffsetY) {
+
+            var tooltipTop, tooltipLeft;
+            var minLeft, maxLeft;
+
+            var windowWidth = getWindowWidth();
+            var mapOffsetLeft = getMapOffsetLeft();
+            var tooltipWidth = getTooltipWidth();
+
+            // Just set the Y coordinate to 10px below the cursor
+            tooltipTop = cursorOffsetY + 10;
+
+            // Now figure out the X coordinate, which is trickier
+
+            // We start by placing it 10px to the right of the cursor...
+            tooltipLeft = cursorOffsetX + 10;
+
+            // ...and then we change to make sure that this doesn't push it
+            // off the right edge of the page
+
+            // console.log('windowWidth:', windowWidth, 'mapOffsetLeft:', mapOffsetLeft, 'tooltipWidth:', tooltipWidth, 'cursorOffsetX:', cursorOffsetX);
+
+            var tooltipRightEdgeX = mapOffsetLeft + tooltipLeft + tooltipWidth; // relative to the document
+
+            if (tooltipRightEdgeX > windowWidth) {
+                tooltipLeft -= tooltipRightEdgeX - windowWidth;
+            }
+
+            // $tooltip only has position: absolute on desktop, so these values will be ignored on mobile
+            $tooltip.css({
+                top: tooltipTop,
+                left: tooltipLeft
+            });
+
+        }
+
+        function getWindowWidth() {
+            if (typeof $window.data('width') === 'undefined') {
+                $window.data('width', $window.width());
+            }
+            return $window.data('width');
+        }
+
+        /**
+         * Returns the .offset().left of the entire .interactivemap (this is the X coordinate of the left edge, relative to the document)
+         */
+        function getMapOffsetLeft() {
+            if (typeof $map.data('offsetLeft') === 'undefined') {
+                // Store this value, so we don't have to re-measure it on every mousemove
+                // (the stored value gets cleared when the window is resized)
+                $map.data('offsetLeft', $map.offset().left);
+            }
+            return $map.data('offsetLeft');
+        }
+
+        /**
+         * Returns the outerWidth of the tooltip div
+         */
+        function getTooltipWidth() {
+            if (typeof $tooltip.data('outerWidth') === 'undefined') {
+                // Store this value, so we don't have to re-measure it on every mousemove
+                // (the stored value gets cleared when the window is resized)
+                $tooltip.data('outerWidth', $tooltip.outerWidth());
+            }
+            return $tooltip.data('outerWidth');
+        }
+
+        /**
+         * Returns the data row for the specified state.
+         */
+        function getStateRow(dataSet, stateAbbr) {
+
+            var stateRow = null;
+
+            if (typeof mapData.csvData.data_set[dataSet.name].rows[stateAbbr] !== 'undefined') {
+                stateRow = mapData.csvData.data_set[dataSet.name].rows[stateAbbr];
+            }
+
+            return stateRow;
+
+        }
+
+    });
+
+    /**
+     * Given a jQuery object containing a single path from the SVG, returns
+     * the two-letter abbreviation of the corresponding state (or null, if
+     * the path doesn't correspond to a state).
+     */
+    function getPathStateAbbr($path) {
+
+        var stateAbbr = null;
+        var pathId = $path.attr('id');
+
+        if (pathId) {
+            // DC and RI have two paths: the smaller one that's part of the
+            // map proper, and a zoomed-in version that has "_1_" appended
+            // to the ID.
+            pathId = pathId.replace('_1_', '');
+            if (typeof states[pathId] !== 'undefined') {
+                stateAbbr = pathId;
+            }
+        }
+
+        return stateAbbr;
+
+    }
+
+    function escapeHTML(string) {
+        return $('<div/>').html(string).text();
+    }
+
+});

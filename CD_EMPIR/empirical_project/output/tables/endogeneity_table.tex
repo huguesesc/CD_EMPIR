@@ -1,0 +1,50 @@
+\begin{table}
+\centering
+\begin{talltblr}[         %% tabularray outer open
+caption={Endogeneity Checks: Pre-COVID Treatment, Placebo, and Fathers DiD},
+note{}={* p \num{< 0.1}, ** p \num{< 0.05}, *** p \num{< 0.01}},
+note{ }={LPM with state and year-month FEs. SEs clustered by state. Weights: WTFINL. Pre-COVID treatment column restricted to 2018-2022.},
+]                     %% tabularray outer close
+{                     %% tabularray inner open
+colspec={Q[]Q[]Q[]Q[]},
+column{2,3,4}={}{halign=c,},
+column{1}={}{halign=l,},
+hline{20}={1,2,3,4}{solid, black, 0.05em},
+}                     %% tabularray inner close
+\toprule
+& Pre-COVID
+treatment & Placebo
+(fake 2018) & Fathers
+DiD \\ \midrule %% TinyTableHeader
+Pre-COVID mothers <c3><97> Acute & \num{0.014}*** &  &  \\
+& (\num{0.004}) &  &  \\
+Pre-COVID mothers <c3><97> Reopen & \num{0.022}*** &  &  \\
+& (\num{0.003}) &  &  \\
+Pre-COVID mothers <c3><97> Recovery (2018<e2><80><93>2022) & \num{0.036}*** &  &  \\
+& (\num{0.003}) &  &  \\
+Mothers <c3><97> Acute (PLACEBO) &  & \num{0.011}* &  \\
+&  & (\num{0.007}) &  \\
+Mothers <c3><97> Recovery (PLACEBO) &  & \num{0.015}** &  \\
+&  & (\num{0.007}) &  \\
+Fathers <c3><97> Acute &  &  & \num{-0.000} \\
+&  &  & (\num{0.004}) \\
+Fathers <c3><97> Reopen &  &  & \num{-0.000} \\
+&  &  & (\num{0.003}) \\
+Fathers <c3><97> Recovery &  &  & \num{-0.006}* \\
+&  &  & (\num{0.003}) \\
+Age & \num{-0.003}*** & \num{-0.003}*** & \num{-0.001}*** \\
+& (\num{0.000}) & (\num{0.000}) & (\num{0.000}) \\
+Num.Obs. & \num{2017905} & \num{889523} & \num{2578923} \\
+R2 & \num{0.066} & \num{0.067} & \num{0.056} \\
+R2 Adj. & \num{0.066} & \num{0.067} & \num{0.056} \\
+R2 Within & \num{0.060} & \num{0.061} & \num{0.052} \\
+R2 Within Adj. & \num{0.060} & \num{0.061} & \num{0.052} \\
+AIC & \num{2402846.5} & \num{1053076.8} & \num{2259101.9} \\
+BIC & \num{2404473.8} & \num{1054164.7} & \num{2261067.4} \\
+RMSE & \num{0.44} & \num{0.44} & \num{0.37} \\
+Std.Errors & by: statefip\_f & by: statefip\_f & by: statefip\_f \\
+FE: statefip\_f & X & X & X \\
+FE: date & X & X & X \\
+\bottomrule
+\end{talltblr}
+\end{table}

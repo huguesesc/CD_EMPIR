@@ -1,0 +1,34 @@
+
+\begingroup
+\centering
+\begin{tabular}{lcccc}
+   \tabularnewline \midrule \midrule
+   Dependent Variable: & \multicolumn{4}{c}{lfp}\\
+                                          & All             & True childless  & Married         & College \\   
+   Model:                                 & (1)             & (2)             & (3)             & (4)\\  
+   \midrule
+   \emph{Variables}\\
+   has\_young\_child                      & -0.0942$^{***}$ & -0.0749$^{***}$ & -0.1640$^{***}$ & -0.1183$^{***}$\\   
+                                          & (0.0047)        & (0.0048)        & (0.0059)        & (0.0067)\\   
+   has\_young\_child $\times$ acute       & 0.0082          & 0.0087          & 0.0207$^{***}$  & 0.0129\\   
+                                          & (0.0059)        & (0.0062)        & (0.0074)        & (0.0088)\\   
+   has\_young\_child $\times$ reopen      & 0.0017          & 0.0010          & 0.0155$^{***}$  & 0.0237$^{***}$\\   
+                                          & (0.0056)        & (0.0057)        & (0.0052)        & (0.0076)\\   
+   has\_young\_child $\times$ recovery    & 0.0132$^{***}$  & 0.0147$^{***}$  & 0.0246$^{***}$  & 0.0321$^{***}$\\   
+                                          & (0.0048)        & (0.0052)        & (0.0052)        & (0.0065)\\   
+   \midrule
+   \emph{Fixed-effects}\\
+   statefip\_f                            & Yes             & Yes             & Yes             & Yes\\  
+   date                                   & Yes             & Yes             & Yes             & Yes\\  
+   \midrule
+   \emph{Fit statistics}\\
+   Observations                           & 2,264,255       & 1,509,898       & 1,173,598       & 868,839\\  
+   R$^2$                                  & 0.069           & 0.077           & 0.076           & 0.033\\  
+   Within R$^2$                           & 0.063           & 0.071           & 0.068           & 0.028\\  
+   \midrule \midrule
+   \multicolumn{5}{l}{\emph{Clustered (statefip\_f) standard-errors in parentheses}}\\
+   \multicolumn{5}{l}{\emph{Signif. Codes: ***: 0.01, **: 0.05, *: 0.1}}\\
+\end{tabular}
+\par\endgroup
+
+

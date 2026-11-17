@@ -1,0 +1,1834 @@
+% ============================================================
+% FROM SHE-CESSION TO SHE-CONVERGENCE
+% Hugues Esclapez, Milan Goossens, Noussaiba Hamimid
+% Aix-Marseille Université — AMSE, March 2026
+% ============================================================
+
+\documentclass[12pt,a4paper]{article}
+
+% — Encoding & fonts —
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+% — Layout —
+\usepackage[top=2.5cm, bottom=2.5cm, left=3cm, right=3cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{parskip}
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{4pt}
+
+% — Maths —
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+% — Tables —
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{array}
+\usepackage{float}
+\usepackage{caption}
+\captionsetup{font=small, labelfont=bf, skip=6pt}
+
+% — Figures —
+\usepackage{graphicx}
+\graphicspath{{empirical_project/}{./}}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, backgrounds}
+
+% — References —
+\usepackage{natbib}
+\bibliographystyle{apalike}
+\setcitestyle{authoryear,open={(},close={)}}
+
+% — Hyperlinks —
+\usepackage[colorlinks=true, linkcolor=black,
+            citecolor=black, urlcolor=black]{hyperref}
+
+% — Misc —
+\usepackage{xcolor}
+\usepackage[hang,flushmargin]{footmisc}
+\usepackage{enumitem}
+
+% ============================================================
+% TITLE
+% ============================================================
+
+\title{%
+  \vspace{-1cm}%
+  \textbf{After the She-Cession:}\\[4pt]
+  \large Maternal Labour Force Participation following the COVID-19 Pandemic\
+  in the United States, 2018--2024%
+}
+
+\author{%
+  Hugues Esclapez \qquad Milan Goossens \qquad Noussaiba Hamimid\\[4pt]
+  \small Aix-Marseille Université --- Faculté d'Économie et de Gestion%
+}
+
+\date{March 2026}
+
+% ============================================================
+\begin{document}
+% ============================================================
+
+\maketitle
+\thispagestyle{empty}
+\vspace{0.5cm}
+
+% ============================================================
+% ABSTRACT
+% ============================================================
+
+\begin{abstract}
+\noindent
+Using 84 monthly waves of IPUMS CPS data covering 2.7 million women aged 18--64
+in the United States (2018--2024), we test whether the COVID-19 ``she-cession''
+narrative persists into the post-pandemic period. A phase-separated
+difference-in-differences design compares labour force participation (LFP) of
+mothers with children under five to women without young children across the acute
+shock (2020), the reopening (2021), and the recovery (2022--2024). Within the
+female population, the two groups were hit roughly equally in 2020 once aggregate
+trends are accounted for --- the acute she-cession was primarily a women-versus-men
+phenomenon driven by sector composition, not a within-female one. More strikingly,
+by the recovery phase mothers had gained \textbf{1.6 percentage points} of LFP
+relative to women without young children ($p < 0.01$), narrowing roughly
+one-quarter of the pre-existing gap --- a partial ``she-convergence'' concentrated
+in married mothers ($+3.1$ pp, $p < 0.001$) and college-educated mothers
+($+3.8$ pp), with no significant improvement for non-married or non-college
+mothers. The estimate is robust to restricting the comparison group to women with
+no children at all, to age restriction, and to using employment as the outcome;
+a parallel analysis on fathers yields no corresponding effects. Formal pre-trend
+tests reveal that a slower convergence was already under way before 2020 in the
+same groups: the pandemic interrupted it for two years, after which convergence
+resumed --- the recovery survives a 2019-only baseline, though it cannot be
+fully separated from the resumed trend. These findings
+extend systematic evidence on maternal LFP through 2024, bearing directly on the
+recovery that \citet{goldin2022} predicted but did not observe. The timing and
+subgroup patterns are consistent with a post-pandemic flexibility channel,
+although the estimates are best read as group-level differential trends rather
+than individual re-entry effects.
+
+\smallskip
+\noindent\textbf{Keywords:} labour force participation, COVID-19,
+difference-in-differences, maternal employment, remote work, she-cession.\\
+\textbf{JEL codes:} J13, J21, J22, J16.
+\end{abstract}
+
+\newpage
+{\singlespacing\setlength{\parskip}{0pt}\tableofcontents}
+\newpage
+
+% ============================================================
+\section{Introduction}
+% ============================================================
+
+The COVID-19 pandemic caused the sharpest labour market contraction in modern
+United States history. Between February and April 2020, nearly 22 million jobs
+were lost and the official unemployment rate peaked at 14.7 per cent --- the
+highest level since the Great Depression. Women, and especially mothers of young
+children, bore a disproportionate share of that burden.
+Female-dominated service sectors --- leisure and hospitality, retail, food service
+--- were the first to be shuttered by lockdown orders. The simultaneous collapse
+of formal childcare placed an acute additional burden on households with young
+children. The phrase ``she-cession'' entered the economics vocabulary almost
+immediately \citep{alon2020}, denoting a recession that reversed decades of
+convergence in female labour market outcomes.
+
+Yet the she-cession narrative addressed only the initial shock. By 2022, schools
+had reopened, childcare had largely resumed, and a structural transformation had
+taken hold: remote and flexible work, initially an emergency adaptation, had become
+a permanent feature of a large share of the American workforce. \citet{goldin2022}
+predicted that this normalisation would prove genuinely transformative for gender
+equity in the labour market, reducing the structural penalty on mothers that results
+from what she elsewhere calls ``greedy jobs'' --- occupations that reward continuous,
+inflexible presence over output per hour \citep{goldin2014}. But Goldin's
+prediction was forward-looking. At the time of writing, no systematic empirical study had tested it.
+
+This paper addresses that gap. Using 84 monthly waves of IPUMS CPS data from January
+2018 through December 2024, we trace the full arc of labour force participation
+for mothers of young children relative to women without young children --- from the
+pre-pandemic baseline, through the acute shock, the uncertain reopening, and into a
+sustained recovery phase that existing studies rarely cover. We find that mothers of children under five gained 1.6 percentage points of LFP
+relative to women without young children during 2022--2024 ($p < 0.01$), after
+controlling for age, education, and state and year-month fixed effects --- a modest
+narrowing of roughly one-quarter of the pre-existing participation gap. The most
+robust and policy-relevant finding, however, is the distributional one: this
+narrowing is concentrated in married mothers ($+3.1$ pp, $p < 0.001$), while
+non-married mothers show no significant improvement and lost ground in 2021. The
+within-female she-cession, by contrast, was short-lived and much milder than the
+cross-gender narrative implies.
+
+Our contribution is primarily empirical. The within-female LFP gap around young motherhood has rarely been measured beyond 2021 in existing work; we extend coverage to December 2024 and document that recovery, rather than continued decline, characterises the post-pandemic trajectory. The recovery was not shared equally: it was concentrated in married mothers with access to remote-compatible employment, and absent for non-married mothers concentrated in face-to-face service work --- a distributional finding that speaks to the remote work mechanism more directly than the aggregate estimate alone. We complement the main results with a pre-COVID fertility treatment fix, alternative comparison groups, pre-trend tests, and a fathers' DiD, and report the limitations of each transparently.
+
+The identification strategy exploits a phase-separated difference-in-differences
+design. We compare mothers of children under five (treatment) to women without a
+child under five in the same 18--64 sample (control), operating entirely within
+the female sample. The key identifying assumption is that, absent COVID-19, the LFP
+trajectories of these two groups would have evolved in parallel. We probe this
+assumption aggressively --- with a saturated event study, formal joint tests,
+twelve placebo cutoffs, trend-adjusted specifications, and a 2019-only baseline
+--- and report transparently that it holds only approximately: mothers of young
+children were already converging slowly toward other women before the pandemic
+(roughly $+0.9$ pp per year, concentrated in 2018 and among married and
+college-educated women). The recovery estimate survives every specification that
+addresses this drift, including dropping 2018 from the baseline entirely
+($+1.3$ pp, $p < 0.01$), though its interpretation shifts: the pandemic
+interrupted a pre-existing convergence for two years, after which convergence
+resumed. Whether the post-2022 pace exceeds what the pre-pandemic trend would
+have delivered cannot be settled with 27 pre-treatment months. A second threat
+--- that COVID-era fertility decisions endogenously change who is in the treated
+group --- runs in the \textit{conservative} direction: fixing treatment to
+pre-COVID births strengthens the recovery estimate rather than weakening it.
+Standard errors are clustered at the state level throughout; all estimates are
+weighted using the CPS final survey weight (WTFINL).
+
+The rest of the paper is organised as follows. Section~\ref{sec:lit} reviews the
+relevant literature. Section~\ref{sec:data} describes the data, variable construction,
+and summary statistics. Section~\ref{sec:strategy} lays out the empirical strategy.
+Section~\ref{sec:results} presents the main results and heterogeneity analysis.
+Section~\ref{sec:endogeneity} addresses endogeneity and validity. Section~\ref{sec:robustness}
+presents robustness checks. Section~\ref{sec:mechanism} tests the remote work
+mechanism using Dingel-Neiman WFH feasibility scores. Section~\ref{sec:discussion}
+discusses findings, limitations, and policy implications. Section~\ref{sec:conclusion}
+concludes.
+
+% ============================================================
+\section{Related Literature}
+\label{sec:lit}
+% ============================================================
+
+\subsection{The She-Cession Hypothesis}
+
+The foundational contribution to the COVID gender-employment literature is
+\citet{alon2020}, who argued that the pandemic would widen the gender employment
+gap through two distinct channels. On the supply side, the collapse of formal
+childcare --- daycare and school closures in March--April 2020 --- placed acute
+caregiving demands on mothers of young children that could not easily be outsourced.
+On the demand side, the sectors most directly hit by lockdowns --- leisure and
+hospitality, retail, food service, personal services --- are disproportionately
+female-dominated. Together, these forces predicted a recession uniquely damaging
+to women, in contrast to the male-biased ``mancessions'' of 2001 and 2008 driven
+by contractions in manufacturing and construction. Alon et al.\ predicted the
+COVID recession would produce a persistent widening of the gender employment gap
+and coined the term ``she-cession'' that defined the debate.
+
+Updating this framework with cross-country data and a structural model, \citet{alon2022}
+find that gender gaps in COVID-era employment arose ``almost entirely among workers
+who are unable to work from home.'' This finding directly anticipates our recovery
+mechanism: if the acute shock was channelled through WFH infeasibility, its subsequent
+normalisation should disproportionately benefit mothers once remote work became
+structurally embedded.
+
+\subsection{Empirical Confirmation in the United States}
+
+\citet{albanesi2021} provided the core US empirical evidence using real-time CPS
+data through 2020. They confirmed significant declines in female employment and
+LFP, attributing roughly two-thirds of the supply-side effect to marriage and
+children. Women with children were far more likely than childless women or men to
+report leaving the labour force to care for family members. Their estimates
+established the empirical baseline against which our recovery results can be
+benchmarked. Critically, their analysis was constrained to the 2020 acute phase ---
+the reopening and recovery were not yet visible in their data. This temporal
+limitation is precisely what our paper addresses.
+
+\citet{cortes2023} extend the US evidence using CPS data through 2021, finding
+that employment losses were larger and more persistent for mothers but not fully
+explained by occupation or industry sorting alone. Their finding that a residual
+maternal gap remains after controlling for sector composition directly motivates our
+within-female DiD design, which nets out industry effects and isolates the childcare
+mechanism. \citet{collins2021} document using American Time Use Survey data that
+mothers reduced work hours four to five times more than fathers during the lockdown
+period, providing direct evidence of the childcare-to-work-hours mechanism underlying
+the initial she-cession.
+
+\subsection{Cross-Country Evidence and the Short-Lived Narrative}
+
+The international evidence complicated the persistence narrative at an early stage.
+\citet{bluedorn2021} examined 38 countries and confirmed that she-cessions were a
+global phenomenon, but found them to be typically short-lived, lasting on average
+one to two quarters before convergence set in. Their finding that recovery was
+faster than the initial theory predicted foreshadows our results. However, their
+data did not extend into the post-2021 recovery phase and they did not distinguish
+between married and non-married mothers --- two contributions our paper makes.
+
+\subsection{Remote Work and the Long-Run Recovery}
+
+The most important predecessor for our recovery analysis is \citet{goldin2022}.
+Goldin argued that the pandemic's labour market impact on women was primarily
+structured by education and occupation rather than gender \textit{per se}, and
+that the normalisation of remote and flexible work could prove genuinely
+transformative for gender equity in the long run. The key connection to her
+broader research agenda \citep{goldin2014} is the concept of ``greedy jobs'':
+occupations that reward continuous, on-site, round-the-clock presence impose a
+structural caregiving penalty on mothers. When flexible arrangements reduce the
+rigidity requirement of a given job, the marginal cost of combining work and
+motherhood falls --- and LFP should rise. Goldin's 2022 paper was explicitly
+forward-looking; she predicted convergence but did not measure it. Our paper does.
+
+Two recent papers provide direct empirical tests of this mechanism.
+\citet{harrington2025} use pre-pandemic variation in work-from-home (WFH) feasibility across college
+majors as a quasi-instrument and find that a 10 percentage point increase in remote
+work capacity raises mothers' employment by 0.78 percentage points relative to
+childless women. \citet{mongey2021} construct an occupational index of which jobs
+can be done from home using O*NET data, showing that low-WFH workers are
+systematically less educated and lower-income --- exactly the profile of single
+mothers in our sample who do not benefit from the post-pandemic flexibility dividend.
+Together, these papers provide micro-level evidence for the mechanism we document
+at the aggregate level. The occupational structure of WFH access explains both
+who gained (married professional mothers) and who did not (non-married mothers in
+face-to-face service work).
+
+\subsection{The Contribution of This Paper}
+
+All four papers share the same temporal blind spot: they stop too early.
+\citet{alon2020} and \citet{albanesi2021} use data through 2020. \citet{bluedorn2021}
+extend slightly further but remain focused on the recession phase. Even
+\citet{goldin2022} is primarily predictive. Little systematic evidence exists on what actually
+happened during 2022--2024, when remote work was no longer an emergency but a
+structural feature of the labour market, and when the childcare system had largely
+normalised.
+
+The within-female comparison of mothers to women without children has methodological
+precedents. \citet{kleven2019} use an event-study design around first birth in
+Denmark to document a persistent ``child penalty'' in earnings, and demonstrate
+that comparing mothers to childless women within the female sample produces cleaner
+identification than cross-gender comparisons. \citet{hansen2024} apply a similar
+logic to COVID school reopenings in the US, finding that married mothers gained
+3.3 percentage points in employment when schools reopened, with zero effects for
+childless women --- a result that directly foreshadows our married/non-married asymmetry.
+
+Our paper uses CPS data through December 2024 --- three years beyond most existing
+evidence --- to test the she-convergence hypothesis at scale. The phase-separated
+DiD design, the 2022--2024 recovery window, and the pre-COVID fertility fix are,
+to our knowledge, new in this literature.
+
+% ============================================================
+\section{Data}
+\label{sec:data}
+% ============================================================
+
+\subsection{Source and Coverage}
+
+Our data come from the IPUMS Current Population Survey \citep{ipums2024}, a monthly
+harmonised extract of the US Current Population Survey conducted jointly by the US
+Census Bureau and the Bureau of Labor Statistics. Initiated in the 1940s following
+the Great Depression, the CPS was designed to measure unemployment and has since
+become the primary source of monthly US labour market statistics. It covers
+approximately 60,000 households per month and is representative of the civilian
+non-institutional population aged 16 and above.
+
+An important structural feature of the CPS is that it is a \textit{repeated
+cross-section}, not a panel. Different individuals are sampled each month following
+a four-out, four-in rotation design (which we do not exploit). Our estimates
+therefore reflect changes in the composition of the treatment and control groups
+rather than individual labour force transitions. This constraint, and its
+implications for interpretation, is discussed in Section~\ref{sec:discussion}.
+
+Our extract spans January 2018 through December 2024, covering 84 consecutive
+monthly survey waves across 51 states including the District of Columbia.
+We restrict the working sample to women aged 18--64, yielding 2,722,823
+person-month observations. After removing 3,611 observations with zero
+survey weight, the regression sample is $N = 2{,}719{,}212$.
+Figure~\ref{fig:dataflow} traces the filtering steps.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=0.6cm,
+  box/.style={rectangle, draw=gray!70, rounded corners=3pt,
+              text width=7.5cm, align=center,
+              minimum height=0.85cm, fill=gray!8, font=\small},
+  drop/.style={rectangle, draw=none, text width=3.5cm,
+               align=left, font=\footnotesize\itshape, text=gray!70!black},
+  arrow/.style={-Stealth, thick, gray!60}
+]
+\node[box] (raw)    {Raw IPUMS CPS extract, Jan 2018 -- Dec 2024\\all sex, all ages};
+\node[box, below=of raw] (sex)  {Restrict to women \quad (SEX $= 2$)};
+\node[box, below=of sex]  (age)  {Restrict to ages 18--64 \quad (AGE $\in [18,64]$) \quad $N = 2{,}722{,}823$};
+\node[box, below=of age]  (wgt)  {Remove zero survey weight \quad (WTFINL $> 0$, drops 3{,}611 obs)};
+\node[box, below=of wgt, fill=blue!6, draw=blue!40]  (final){%
+  \textbf{Regression sample} \quad $N = 2{,}719{,}212$\\
+  \small Treatment: NCHLT5 $> 0$ \quad Control: NCHLT5 $= 0$};
+\draw[arrow] (raw)  -- (sex);
+\draw[arrow] (sex)  -- (age);
+\draw[arrow] (age)  -- (wgt);
+\draw[arrow] (wgt)  -- (final);
+\end{tikzpicture}
+\caption{Data Filtering: From Raw Extract to Regression Sample}
+\label{fig:dataflow}
+\smallskip
+\begin{minipage}{0.92\linewidth}
+\small\textit{Notes:} IPUMS CPS basic monthly extract (cps\_00012). Each arrow
+represents an observation drop. The treatment/control split of the final sample
+is determined at the regression stage by \texttt{has\_young\_child}
+$=\mathbf{1}[\text{NCHLT5}>0]$.
+\end{minipage}
+\end{figure}
+
+\subsection{Period Definition}
+
+We partition the sample into four phases that form the backbone of the
+identification strategy:
+
+\begin{itemize}[leftmargin=2em, itemsep=2pt]
+  \item \textbf{Pre-COVID} (January 2018 -- March 2020, 27 months): the reference
+    period, fully absorbed by year-month fixed effects. The 27-month pre-treatment
+    window provides sufficient observations to test for pre-existing differential
+    trends via the event study.
+  \item \textbf{Acute} (April 2020 -- December 2020, 9 months): the period begins
+    in April 2020, the first full survey month following the national emergency
+    declaration of 13 March 2020 and the large-scale school and daycare closures
+    that took effect across most US states during the same week. April 2020 is
+    also the month in which employment collapsed most sharply: the BLS reported an
+    unemployment rate of 14.7 per cent, the highest since the Great Depression.
+    The period ends in December 2020, before vaccine rollout substantially altered
+    labour market conditions.
+  \item \textbf{Reopen} (January 2021 -- December 2021, 12 months): the period
+    begins in January 2021 as the first vaccines were administered to the general
+    workforce and state governments began lifting or relaxing mandatory closures.
+    School and childcare facilities reopened gradually and unevenly during this
+    year --- many with reduced capacity, hybrid schedules, or persistent staffing
+    shortfalls. The phase ends in December 2021, before the structural
+    normalisation of remote work policies was widely established.
+  \item \textbf{Recovery} (January 2022 -- December 2024, 36 months): the period
+    begins in January 2022, by which time school and daycare capacity had broadly
+    returned to normal, the Omicron wave had subsided, and major employers ---
+    including the federal government --- had published permanent flexible and
+    remote work policies. \citet{harrington2025} and \citet{mongey2021} document
+    that WFH arrangements became a structural feature of professional employment
+    from this point onward, rather than an emergency response.
+    This is the period no existing paper covers and our key contribution window.
+\end{itemize}
+
+\subsection{Variable Construction}
+
+\paragraph{Outcome.}
+The primary outcome is \texttt{lfp}, a binary indicator equal to one if the
+respondent is employed or actively seeking work (WKSTAT $\in \{11\text{--}42,\,50,\,60\}$),
+and zero if not in the labour force (WKSTAT $= 99$). This follows standard CPS
+practice and captures both employed and job-seeking women as labour market
+participants.
+
+\paragraph{Treatment.}
+The treatment variable \texttt{has\_young\_child} equals one if the woman has at
+least one own child under age five in the household (NCHLT5 $> 0$), and zero
+otherwise. The under-five threshold captures the population most directly affected
+by the March 2020 childcare closures: formal daycare and pre-school facilities
+predominantly serve children aged zero to five, and this group faced the most
+acute increase in at-home caregiving demands when those facilities shut.
+
+\paragraph{Comparison group.}
+The comparison group comprises women with no own child under age five in the
+household (NCHLT5 $= 0$). We refer to them as \emph{women without young children}
+rather than ``childless women'': roughly 38 per cent of this group has own
+children in the household, just none under five --- most commonly school-age
+children --- and CPS own-child variables measure household co-residence rather
+than lifetime fertility. This composition works \emph{against} finding effects:
+mothers of school-age children were themselves exposed to school closures in 2020
+and to flexible-work normalisation thereafter, so their presence in the comparison
+group attenuates the estimated differentials. Section~\ref{sec:robustness} shows
+that the results are essentially unchanged when the comparison group is restricted
+to women with no own children in the household at all (NCHILD $= 0$), and when it
+is restricted to women whose children are all aged five or older.
+
+\paragraph{Controls.}
+All regressions include age as a continuous covariate, 17 education category fixed
+effects (derived from the EDUC variable), 51 state fixed effects (STATEFIP), and
+84 year-month fixed effects (constructed as YEAR $\times$ 100 + MONTH). Standard
+errors are clustered at the state level throughout, and all observations are
+weighted by WTFINL.
+
+\paragraph{Marital status.}
+For the heterogeneity analysis we define \texttt{married} $= 1$ if
+MARST $= 1$ (married, spouse present) and $= 0$ otherwise. Married mothers
+are those with MARST $= 1$ and NCHLT5 $> 0$; non-married mothers are all other
+mothers --- predominantly never-married, divorced, separated, or widowed women,
+plus a small share of married women whose spouse is absent from the household.
+
+\paragraph{Pre-COVID treatment (endogeneity check).}
+For the fertility endogeneity robustness check we construct
+\texttt{pre\_covid\_child} using YNGCH (age of the youngest own child):
+$\hat{y}_\text{birth} = \text{YEAR} - \text{YNGCH}$, with
+\texttt{pre\_covid\_child} $= 1$ iff YNGCH $< 90$ and
+$\hat{y}_\text{birth} < 2020$. This indicator is one only for women whose
+youngest child was born before the pandemic, eliminating women who may have
+had children \textit{in response to} COVID-era conditions.
+
+\subsection{Summary Statistics}
+
+Table~\ref{tab:sumstats} presents weighted summary statistics by group, split
+between the pre-COVID and post-COVID periods.
+
+\begin{table}[H]
+\centering
+\caption{Summary Statistics by Group and Period}
+\label{tab:sumstats}
+\resizebox{\linewidth}{!}{\begin{tabular}{lrrrrrc}
+\toprule
+ & \multicolumn{2}{c}{Pre-COVID} & \multicolumn{2}{c}{Post-COVID}
+ & & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Group & $N$ & LFP & $N$ & LFP & Age & Married \\
+\midrule
+All women 18--64      & 993{,}962 & 70.8\% & 1{,}728{,}861 & 71.1\% & 40.9 & 49.7\% \\
+Mothers (child $<5$)  & 130{,}143 & 65.6\% &   214{,}191   & 66.9\% & 32.8 & 69.7\% \\
+\quad Married mothers &  91{,}965 & 63.0\% &   154{,}287   & 65.8\% & 33.9 & 100\%  \\
+\quad Non-married mothers &  38{,}178 & 71.3\% &    59{,}904   & 69.5\% & 30.2 &  0\%   \\
+Women without child $<5$ & 863{,}819 & 71.6\% & 1{,}514{,}670 & 71.7\% & 42.2 & 46.7\% \\
+\quad No own children in hh & 532{,}583 & 69.9\% & 936{,}686 & 70.1\% & 39.8 & 35.0\% \\
+\quad Own children, none $<5$ & 330{,}362 & 74.3\% & 576{,}166 & 74.4\% & 46.0 & 65.9\% \\
+\bottomrule
+\end{tabular}}
+\smallskip\\
+\begin{minipage}{\linewidth}
+\small\textit{Notes:} Weighted by WTFINL. Pre-COVID: January 2018 -- March 2020.
+Post-COVID: April 2020 -- December 2024. LFP = share employed or actively seeking
+work (WKSTAT). Mothers: NCHLT5 $> 0$. Married: MARST $= 1$; non-married pools all
+other marital statuses. The comparison group (NCHLT5 $= 0$) is decomposed into
+women with no own children in the household (NCHILD $= 0$) and women whose own
+children are all aged five or older. $N$ counts in the two decomposition rows
+exclude a small number of zero-weight observations and therefore sum to slightly
+less than the group total.
+\end{minipage}
+\end{table}
+
+Several features of Table~\ref{tab:sumstats} deserve comment. First, there is a
+persistent pre-COVID LFP gap of approximately 6.0 percentage points between
+mothers of young children (65.6\%) and women without young children (71.6\%).
+This gap narrows modestly to 4.8 percentage points in the post-COVID period,
+yielding a raw DiD of $+1.2$ pp. Second, mothers are on average nine years
+younger than the comparison group (32.8 vs.\ 42.2), and substantially more likely
+to be married (69.7\% vs.\ 46.7\%). The age difference is relevant to the
+interpretation of the acute phase results (Section~\ref{sec:results}); the marital
+status gap foreshadows the heterogeneity result. Third, the divergence between
+married mothers (LFP rising from 63.0\% to 65.8\%) and non-married mothers
+(falling from 71.3\% to 69.5\%) is visible even in raw statistics, previewing the
+central distributional finding. Fourth, the decomposition of the comparison group
+shows that women whose children are all five or older participate \emph{more}
+(74.3\%) than women with no children in the household (69.9\%): the participation
+penalty is specific to young children, and the raw post-minus-pre change is small
+in both comparison subgroups ($+0.2$ and $+0.1$ pp, against $+1.3$ pp for
+mothers of young children).
+
+\subsection{Descriptive Analysis}
+
+Figure~\ref{fig:lfptrends} plots raw monthly LFP rates for mothers of young
+children and women without young children from January 2018 through December 2024,
+illustrating the three-phase arc that motivates our empirical strategy.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{output/figures/fig1_lfp_trends.png}
+  \caption{Labour Force Participation: Mothers vs.\ Women without Young Children, 2018--2024}
+  \label{fig:lfptrends}
+  \smallskip
+  \begin{minipage}{0.92\linewidth}
+  \small\textit{Notes:} Monthly weighted LFP rates for women aged 18--64.
+  Orange: mothers (NCHLT5 $> 0$). Blue: women without a child under five
+  (NCHLT5 $= 0$). Vertical dashed line: April 2020 (COVID onset). Weighted by
+  WTFINL. Source: IPUMS CPS, January 2018 -- December 2024.
+  \end{minipage}
+\end{figure}
+
+Three features of Figure~\ref{fig:lfptrends} are noteworthy. First, the
+pre-COVID period exhibits a roughly parallel six-percentage-point gap
+between the two series; formal tests reported in Section~\ref{sec:endogeneity}
+detect a modest narrowing already under way in 2018, which visual inspection
+alone does not reveal. Second, both series fall sharply and symmetrically in
+April 2020, consistent with the acute shock hitting both groups equally in the
+aggregate --- the within-female she-cession is symmetric, not asymmetric. Third,
+from approximately early 2022 onward, the gap between the series begins to narrow
+as the mothers' series rises relative to the comparison group. The raw
+convergence of around 1.2 percentage points is modest but visible; the
+conditional estimate, reported in Section~\ref{sec:results}, is larger once state
+and time trends are absorbed.
+
+% ============================================================
+\section{Empirical Strategy}
+\label{sec:strategy}
+% ============================================================
+
+\subsection{Research Design}
+
+Our identification strategy is a phase-separated difference-in-differences, comparing
+LFP trajectories between women with a child under five (\textit{treatment group})
+and women without a child under five in the same 18--64 sample (\textit{control
+group}) before and after each of three COVID-related phases.
+
+The key feature of this design is that it operates \textit{entirely within the
+female sample}. This choice is deliberate. The canonical she-cession literature
+compares women to men, conflating two distinct mechanisms: the gender-specific
+sector composition effect (female-dominated industries were devastated) and the
+childcare mechanism (mothers of young children faced heightened caregiving demands).
+By restricting the sample to women and comparing mothers of young children to women
+without young children, we net out all gender-specific aggregate trends and isolate
+the childcare mechanism. Both groups are women; both face the same occupation
+distribution at the \textit{gender} level. Under the identifying assumptions, any
+differential change in LFP between the two groups, conditional on state and time
+fixed effects, is attributable to factors specific to having a young child --- in
+the acute phase, the heightened caregiving burden; in the recovery phase, the
+differential benefit from flexible work arrangements.
+
+This within-female design also makes the parallel trends assumption more plausible
+than a women-vs-men comparison. The two groups share the same gender, broadly similar
+employment sectors (both are women), and the same aggregate exposure to the
+macroeconomic cycle.
+
+\subsection{Estimation Equation}
+
+The main estimating equation is:
+
+\begin{align}
+\label{eq:main}
+\text{LFP}_{ist} \;=\;&
+  \sum_{p \,\in\, \{\text{acute},\,\text{reopen},\,\text{recovery}\}}
+    \!\!\beta_p \bigl(\texttt{HYC}_i \times \mathbf{1}[t \in p]\bigr) \notag\\
+  &+\; \delta_0\,\texttt{HYC}_i
+   + \delta_1\,\text{AGE}_{it}
+   + \alpha_s + \alpha_t + \alpha_e + \varepsilon_{ist}
+\end{align}
+
+\noindent where $i$ indexes individuals, $s$ states, and $t$ year-months.
+$\texttt{HYC}_i$ is the \texttt{has\_young\_child} indicator. $\mathbf{1}[t \in p]$
+is a phase dummy equal to one if period $t$ falls in phase $p$.
+$\text{AGE}_{it}$ is age in years.
+The $\beta_p$ are the coefficients of interest. The $\delta$ terms are coefficients
+on control variables: $\delta_0$ on the treatment main effect and $\delta_1$ on age.
+The $\alpha$ terms are fixed effects: $\alpha_s$ (51 state fixed effects),
+$\alpha_t$ (84 year-month fixed effects), and $\alpha_e$ (17 education category
+fixed effects derived from the EDUC variable). All models are estimated by linear
+probability model (LPM) with WTFINL weights and state-clustered standard errors.
+
+The coefficients of interest are $\hat{\beta}_\text{acute}$, $\hat{\beta}_\text{reopen}$,
+and $\hat{\beta}_\text{recovery}$. Each measures the differential change in LFP for
+mothers relative to women without young children in that phase, \textit{relative to
+the pre-COVID baseline} (January 2018 -- March 2020), after absorbing state and time
+trends.
+
+For the heterogeneity analysis, Equation~\eqref{eq:main} is estimated separately on the
+married subsample (comparing married mothers to married women without young children)
+and the non-married subsample (non-married mothers vs.\ non-married women without
+young children). This approach controls for any differential LFP trends associated
+with marital status.
+
+We also estimate a simple DiD in which the three phase dummies are collapsed into a
+single post-COVID indicator ($\mathbf{1}[t \geq \text{April}\,2020]$), yielding a
+single interaction coefficient that aggregates across all post-COVID months. This
+serves as a parsimonious benchmark.
+
+\subsection{Identification: Parallel Trends and the Event Study}
+
+Causal interpretation of the $\beta_p$ coefficients rests on the parallel trends
+assumption: absent COVID-19, the LFP trajectories of mothers and women without
+young children would have evolved identically. This assumption cannot be tested
+directly. We probe it from several directions --- visually, with a saturated event
+study, with formal joint tests, and with a battery of placebo cutoffs --- and we
+report transparently that the evidence is mixed: the pre-period is visually close
+to parallel, but formal tests detect a modest secular convergence already under
+way before the pandemic. Section~\ref{sec:endogeneity} quantifies this drift and
+shows how the main estimates change when it is netted out.
+
+First, Figure~\ref{fig:lfptrends} shows that the raw LFP series move roughly in
+parallel throughout the 27-month pre-COVID window, with no divergence or
+convergence visible to the eye prior to April 2020.
+
+Second, we estimate a fully saturated event study:
+
+\begin{equation}
+\label{eq:eventstudy}
+\text{LFP}_{ist} =
+  \sum_{\tau \neq -1} \beta_\tau
+    \bigl(\texttt{HYC}_i \times \mathbf{1}[t = \tau]\bigr)
+  + \delta_0\,\texttt{HYC}_i
+  + \delta_1\,\text{AGE}_{it}
+  + \alpha_s + \alpha_t + \alpha_e + \varepsilon_{ist}
+\end{equation}
+
+\noindent where $\tau$ indexes months relative to April 2020 ($\tau = 0$), with
+March 2020 ($\tau = -1$) as the omitted reference category. Pre-treatment
+coefficients ($\tau < 0$) should be indistinguishable from zero under parallel
+trends. Figure~\ref{fig:eventstudy} plots the resulting $\hat{\beta}_\tau$ with
+95\% confidence intervals.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{output/figures/fig2_event_study.png}
+  \caption{Event Study: Monthly DiD Coefficients Relative to March 2020}
+  \label{fig:eventstudy}
+  \smallskip
+  \begin{minipage}{0.92\linewidth}
+  \small\textit{Notes:} Coefficients $\hat{\beta}_\tau$ from
+  Equation~\eqref{eq:eventstudy} with 95\% CIs. Reference month:
+  March 2020 ($\tau = -1$). Each point is the differential LFP of mothers
+  vs.\ women without young children in that month relative to March 2020,
+  conditional on state and year-month FEs, age, and education. SEs clustered by
+  state. $N = 2{,}719{,}212$. A joint Wald test of all 26 lead coefficients
+  rejects exact flatness ($F = 13.7$, $p < 0.001$); see
+  Section~\ref{sec:endogeneity} for the magnitude and interpretation of the
+  pre-trend.
+  \end{minipage}
+\end{figure}
+
+The event study reveals three patterns. Individually, pre-COVID coefficients
+($\tau = -27$ through $\tau = -2$) are small --- between $-1.4$ and $+2.3$
+percentage points --- and none is statistically distinguishable from zero. They
+are not, however, jointly flat: the earliest months of 2018 sit below the
+reference level and the leads drift modestly upward through 2018, a pattern a
+joint test detects ($F = 13.7$, $p < 0.001$) and which we quantify and address
+in Section~\ref{sec:endogeneity}. During the acute phase ($\tau = 0$ through
+$\tau = 8$), estimates are close to zero and noisy, consistent with the
+near-zero phase DiD result. From approximately $\tau = 24$ onward (early 2022),
+coefficients turn positive and rise, with many individually significant,
+tracing the she-convergence through $\tau = 56$ (December 2024).
+
+Third, in Section~\ref{sec:endogeneity} we replace the single conventional
+placebo with a battery of twelve fake-shock cutoffs, quantify the pre-pandemic
+differential trend directly, and re-estimate the main specification against a
+2019-only baseline and with mother-specific trend adjustment.
+
+
+% ============================================================
+\section{Main Results}
+\label{sec:results}
+% ============================================================
+
+\subsection{Phase DiD Estimates}
+
+Table~\ref{tab:main} presents the main regression results. Column~(1) reports the
+simple DiD. Column~(2) is the phase DiD, our main specification. Columns~(3) and~(4)
+report the heterogeneity analysis for married and non-married women respectively.
+
+\begin{table}[H]
+\centering
+\caption{LFP DiD Estimates: Mothers vs.\ Women without Young Children}
+\label{tab:main}
+\resizebox{\linewidth}{!}{\begin{tabular}{lcccc}
+\toprule
+ & (1) & (2) & (3) & (4) \\
+ & Simple DiD & Phase DiD & Married & Non-married \\
+\midrule
+Mothers ($= 1$ if child $< 5$)
+  & $-0.097^{***}$ & $-0.097^{***}$ & $-0.170^{***}$ & $0.013^{**}$ \\
+  & $(0.005)$ & $(0.005)$ & $(0.006)$ & $(0.005)$ \\[4pt]
+Mothers $\times$ Post-COVID
+  & $0.013^{***}$ & & & \\
+  & $(0.003)$ & & & \\[4pt]
+Mothers $\times$ Acute (Apr--Dec 2020)
+  & & $0.011^{*}$ & $0.027^{***}$ & $-0.019^{*}$ \\
+  & & $(0.006)$ & $(0.007)$ & $(0.010)$ \\[4pt]
+Mothers $\times$ Reopen (2021)
+  & & $0.005$ & $0.022^{***}$ & $-0.029^{***}$ \\
+  & & $(0.005)$ & $(0.005)$ & $(0.008)$ \\[4pt]
+Mothers $\times$ Recovery (2022--2024)
+  & & $0.016^{***}$ & $0.031^{***}$ & $-0.011$ \\
+  & & $(0.004)$ & $(0.005)$ & $(0.007)$ \\[4pt]
+Age
+  & $-0.003^{***}$ & $-0.003^{***}$ & $-0.005^{***}$ & $-0.002^{***}$ \\
+  & $(0.000)$ & $(0.000)$ & $(0.000)$ & $(0.000)$ \\
+\midrule
+$N$ & $2{,}719{,}212$ & $2{,}719{,}212$ & $1{,}410{,}284$ & $1{,}308{,}928$ \\
+$R^2$ & $0.068$ & $0.068$ & $0.076$ & $0.073$ \\
+State FE & \checkmark & \checkmark & \checkmark & \checkmark \\
+Date FE  & \checkmark & \checkmark & \checkmark & \checkmark \\
+\bottomrule
+\end{tabular}}
+\smallskip\\
+\begin{minipage}{\linewidth}
+\small\textit{Notes:} Linear probability model. Dependent variable: LFP indicator.
+Education fixed effects (17 categories) included but omitted from the table.
+Standard errors clustered by state in parentheses. Weights: WTFINL.
+Columns (3) and (4) restrict to married and non-married women respectively.
+$^{*}p < 0.10$, $^{**}p < 0.05$, $^{***}p < 0.01$.
+\end{minipage}
+\end{table}
+
+\paragraph{Simple DiD (Column~1).}
+The pooled post-COVID coefficient is $+0.013^{***}$ (se $= 0.003$), indicating
+that mothers gained 1.3 percentage points of LFP relative to women without young
+children over the full post-period. This aggregate masks important phase dynamics.
+
+\paragraph{Phase DiD (Column~2).}
+Column~(2) decomposes the post-COVID period into the three phases defined in
+Section~\ref{sec:data}. The three interaction coefficients ---
+$\hat{\beta}_\text{acute}$, $\hat{\beta}_\text{reopen}$, and
+$\hat{\beta}_\text{recovery}$ --- each measure the differential change in LFP for
+mothers relative to women without young children in that phase, relative to the
+pre-COVID baseline. We discuss each in turn.
+
+\subparagraph{Acute (Apr--Dec 2020).}
+The phase DiD in Column~(2) reveals that during April--December 2020, mothers
+gained marginally relative to women without young children
+($\hat{\beta}_\text{acute} = +0.011^{*}$,
+se $= 0.006$). This positive sign is at first glance counterintuitive: the canonical
+she-cession narrative predicts that mothers should have been worse off as childcare
+collapsed. We argue that within the female sample, competing forces roughly offset each other. Childcare closures depressed mothers' relative LFP, but two countervailing pressures operated simultaneously. Financial necessity kept mothers attached to the labour force: at mean age 33 with 70 per cent married, they face higher financial obligations than the older comparison group (mean age 42), making temporary exit more costly --- consistent with the added worker mechanism \citep{lundberg1985}. Industry composition reinforced this: older women without young children are more concentrated in hospitality, retail, and food service, the sectors devastated by lockdowns, while younger mothers skew toward healthcare, education, and administrative roles that were essential or remote-compatible. A third, mechanical force works in the same direction: roughly 38 per cent of the comparison group are mothers of school-age children, who were themselves hit by school closures; their presence attenuates any within-female differential. Year-month fixed effects absorb the aggregate female LFP decline, leaving only the differential within-female effect, where these countervailing pressures roughly cancel the childcare burden.
+
+This finding does not contradict the existing she-cession literature.
+\citet{albanesi2021} and \citet{alon2020} document a women-vs-men she-cession driven
+primarily by sector composition at the gender level. \citet{furman2021} construct
+essentially the same within-female counterfactual and reach a similar conclusion:
+differential job loss among mothers relative to comparable women without children
+was not a major driver of aggregate female employment decline during the acute
+phase. Our design tests a different question: within the female population, did
+mothers of young children fare worse than other women? The answer is: barely, and
+not significantly so once aggregate trends are removed.
+
+\subparagraph{Reopen (2021).}
+The reopen coefficient is $+0.005$ (se $= 0.005$, $p = 0.36$), consistent with
+no differential change during 2021. School and childcare reopenings in 2021 were
+erratic and incomplete, particularly for daycare capacity and cost. Neither group
+gained systematically relative to the other.
+
+\subparagraph{Recovery (2022--2024).}
+The recovery coefficient is our headline result: $\hat{\beta}_\text{recovery} =
++0.016^{***}$ (se $= 0.004$). Mothers gained 1.6 percentage points of LFP relative
+to women without young children during January 2022 -- December 2024, conditional
+on state and time trends, age, and education --- narrowing roughly one-quarter of
+the pre-existing 6-percentage-point gap between the two groups. This is the
+she-convergence. It emerges precisely in the period when remote and flexible work
+had become a structural feature of the labour market rather than an emergency
+accommodation, as predicted by \citet{goldin2022} and consistent with
+\citet{harrington2025}, who find that a 10 percentage point increase in WFH
+feasibility raises mothers' employment by 0.78 percentage points relative to
+women without children. Section~\ref{sec:endogeneity} shows that part of this
+convergence continues a modest pre-pandemic trend; the phase pattern indicates
+that the pandemic interrupted that trend for two years before convergence resumed
+from 2022.
+
+\subsection{Heterogeneity by Marital Status}
+
+The phase DiD in Column~(2) establishes that mothers gained LFP relative to
+women without young children during the recovery, but this aggregate estimate
+conceals substantial heterogeneity. The remote work mechanism predicts a specific
+distributional pattern: the flexibility dividend should accrue primarily to mothers
+in professional occupations with WFH-compatible roles --- predominantly married
+mothers --- while non-married mothers concentrated in face-to-face service work
+should see little or no benefit. To test this, we re-estimate Equation~\eqref{eq:main}
+separately on the married subsample (Column~3) and the non-married subsample
+(Column~4), comparing mothers to women without young children within each marital
+status group.
+
+Columns~(3) and~(4) reveal a striking distributional divide. Among married women
+(Column~3), the coefficients are large and significant in all three phases:
+$+0.027^{***}$ (acute), $+0.022^{***}$ (reopen), and $+0.031^{***}$ (recovery).
+Married mothers gained 3.1 percentage points of LFP relative to married women
+without young children during the recovery period. Among non-married women
+(Column~4), the pattern reverses: $-0.019^{*}$ (acute), $-0.029^{***}$ (reopen),
+and $-0.011$ (recovery, not significant). Non-married mothers lost ground in the
+acute and reopen phases and showed no significant convergence in recovery.
+
+Married mothers are disproportionately employed in professional,
+administrative, and healthcare occupations that became remote-compatible after
+2020. When the marginal cost of working falls --- because schedule rigidity eases
+and commuting disappears --- these women re-enter or increase their labour force
+attachment. Their partner's income provides a financial buffer that allows
+\textit{strategic} timing of re-entry: they can wait for flexible arrangements to
+become available rather than accepting any available position to cover immediate
+household expenses.
+
+Non-married mothers, by contrast, disproportionately bear the caregiving burden
+without a partner. They are disproportionately concentrated in face-to-face
+service occupations --- retail, personal care, food service --- where the remote
+work dividend never materialised. The 2021 reopen phase is particularly harmful
+for non-married mothers
+($-0.029^{***}$): school and daycare reopenings in 2021 were incomplete and
+accompanied by higher fees, and the associated scheduling unpredictability placed
+the heaviest administrative burden on households without a second adult. The
+2022--2024 recovery did not benefit them meaningfully. This married/non-married
+asymmetry is not unique to our design: \citet{hansen2024} find, using school
+reopening variation as a DiD, that married mothers gained 3.3 percentage points
+in employment when schools reopened, while single mothers and childless women
+showed zero effects --- a pattern that mirrors our phase results almost exactly.
+
+The post-pandemic flexibility dividend was not broadly shared. It accrued to married mothers with access to remote-compatible employment and partner income; non-married mothers --- among the most economically vulnerable households in the sample --- saw no improvement and lost ground in 2021.
+
+% ============================================================
+\section{Endogeneity and Validity Checks}
+\label{sec:endogeneity}
+% ============================================================
+
+We examine the main threats to identification in three blocks: fertility
+endogeneity and the pre-COVID treatment fix; a systematic pre-trend analysis
+(joint tests, placebo cutoffs, a 2019-only baseline, and trend adjustment); and
+a fathers' falsification.
+
+\subsection{Fertility Endogeneity}
+
+The most important potential confounder is the endogeneity of our treatment variable
+to the COVID shock. \texttt{has\_young\_child} is constructed dynamically from
+NCHLT5, which records own children under five at the time of the survey. COVID-19
+caused a well-documented ``baby bust'' in 2020--2021 --- \citet{kearney2022}
+estimate approximately 100,000 fewer births than expected between August 2020 and
+February 2021 --- followed by a partial ``baby boom'' in 2022--2023.
+\citet{bailey2022} show this rebound was concentrated among first births to
+college-educated women aged 30--34, precisely the demographic most likely to hold
+remote-compatible employment. If women who chose
+to have children during 2021--2023 are positively selected on dimensions correlated
+with labour force attachment --- higher income stability, better access to remote
+work, more professional occupations --- then the composition of the treatment group
+improves endogenously during exactly the period we find positive effects. This would
+\textit{upward-bias} the recovery coefficient.
+
+Figure~\ref{fig:composition} provides visual evidence of the compositional concern.
+The share of women with NCHLT5 $> 0$ in our sample declines from 13.3\% in 2018
+to 12.2\% in 2024, with a visible dip in 2020--2021 and partial stabilisation from
+2022. These patterns are consistent with a COVID baby bust and partial recovery,
+motivating the pre-COVID treatment robustness check.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\textwidth]{output/figures/fig3_composition_check.png}
+  \caption{Share of Women with a Child Under~5, 2018--2024}
+  \label{fig:composition}
+  \smallskip
+  \begin{minipage}{0.88\linewidth}
+  \small\textit{Notes:} Monthly weighted share of women aged 18--64 with NCHLT5
+  $> 0$. Weighted by WTFINL. A decline during 2020--2021 consistent with the
+  COVID baby bust is visible, motivating the pre-COVID treatment check.
+  Source: IPUMS CPS, 2018--2024.
+  \end{minipage}
+\end{figure}
+
+\subsection{Pre-COVID Treatment Fix}
+
+Table~\ref{tab:endogeneity} (reported at the end of this section) collects the
+three endogeneity checks. Column~(1) addresses fertility endogeneity directly.
+We redefine treatment using the pre-COVID child indicator described in
+Section~\ref{sec:data}: \texttt{pre\_covid\_child} equals one only if the youngest
+child was born before April 2020, restricting the treated group to women who were
+already mothers \textit{before the pandemic began}. This eliminates any women whose
+fertility decisions may have been shaped by COVID-era conditions. We restrict this
+specification to 2018--2022, since children born before 2020 turn five by 2025
+and exit the NCHLT5 universe.
+
+The recovery coefficient with pre-COVID treatment is $+0.036^{***}$
+(se $= 0.003$) --- \textit{larger} than the baseline estimate of $+0.016^{***}$.
+This is in the opposite direction to what upward-biased fertility endogeneity
+would predict: if post-COVID-birth mothers were positively selected on LFP
+attachment, fixing treatment to pre-COVID births should reduce the coefficient,
+not increase it.
+
+To separate the treatment redefinition from the shorter window, we re-estimated the \emph{baseline} specification --- dynamic treatment, all controls unchanged --- on the same 2018--2022 sample. It yields a recovery coefficient of $+0.017^{***}$ (se $= 0.004$), essentially identical to the full-period baseline of $+0.016^{***}$. The jump to $+0.036$ is therefore attributable to the treatment redefinition itself, not to the window restriction: conditioning on pre-COVID births genuinely strengthens the estimated convergence. One mechanism is that women who had children during 2021--2023 are temporarily less attached to the labour force because they are newly postpartum, diluting the dynamic treatment group and attenuating the main estimate. On balance, the evidence indicates that fertility endogeneity, if present, biases the main estimate \emph{downward}. The direction of the result is reassuring even though the postpartum-composition and selection channels cannot be separately quantified.
+
+The pre-COVID treatment fix also yields significant acute and reopen coefficients
+($+0.014^{***}$ and $+0.022^{***}$ respectively). This is consistent: pre-COVID
+mothers who already had a child before the pandemic experienced the childcare burden
+shock most sharply in the acute phase, and their trajectory was already diverging
+from women without young children during reopening --- a dynamic obscured in the
+baseline by the inclusion of post-COVID-birth mothers.
+
+\subsection{Pre-Trends, Placebo Cutoffs, and Secular Convergence}
+\label{sec:pretrends}
+
+The most serious threat to a causal reading of our estimates is not fertility
+endogeneity but the possibility of a pre-existing differential trend: if mothers
+of young children were already converging toward other women before the pandemic,
+part of the measured ``recovery'' would simply continue that trend. We investigate
+this threat head-on with four complementary exercises; Table~\ref{tab:pretrends}
+collects the key estimates. The evidence, reported in
+full below, is mixed --- there \emph{was} a modest pre-pandemic convergence ---
+and we adjust the paper's interpretation accordingly rather than explain the
+finding away.
+
+\paragraph{(i) Joint pre-trend test.}
+A joint Wald test of all 26 event-study lead coefficients
+($\tau \in [-27, -2]$ in Figure~\ref{fig:eventstudy}) rejects exact flatness
+decisively ($F = 13.7$, $p < 0.001$). With 2.7 million observations such a test
+detects economically small deviations, so the magnitude matters more than the
+rejection itself. Fitting a linear trend through the pre-period leads yields a
+differential drift of $+0.92$ pp per year (se-based $p = 0.011$): mothers of
+young children were converging toward other women at roughly one percentage point
+per year before COVID. The drift is concentrated in 2018 ($+3.1$ pp/yr,
+$p = 0.03$); over January 2019 -- March 2020 it falls to $+1.3$ pp/yr and is no
+longer individually significant ($p = 0.20$), though the 2019-only leads still
+jointly reject flatness ($F = 3.1$, $p = 0.002$). The drift is also concentrated
+in exactly the groups that later drive the recovery: married mothers ($+1.6$
+pp/yr, $p < 0.001$) and college-educated mothers ($+1.4$ pp/yr, $p = 0.003$),
+with no detectable pre-trend for non-married ($-0.3$ pp/yr, $p = 0.70$) or
+non-college women ($+0.6$ pp/yr, $p = 0.33$).
+
+\paragraph{(ii) Placebo cutoffs.}
+Column~(2) of Table~\ref{tab:endogeneity} reports the conventional placebo:
+a fake COVID shock in April 2018, estimated on the pre-COVID sample. Because our
+extract begins in January 2018, this exercise compares fake post-periods against
+a baseline of only three months (January--March 2018), and its significant
+coefficients ($+0.011^{*}$ fake acute, $+0.015^{**}$ fake recovery) partly
+reflect the 2018 drift documented above.\footnote{The extract begins in January
+2018, so the placebo baseline is January--March 2018 and the placebo sample is
+2018--2019 ($N = 889{,}523$).} To characterise the
+drift systematically rather than at one arbitrary cutoff, we re-estimate the
+simple DiD assigning a fake onset to every month from July 2018 to June 2019.
+Figure~\ref{fig:fakecutoffs} plots the results: the twelve fake ``post''
+coefficients range from $+0.006$ to $+0.015$ (mean
+$+0.011$), and eight of twelve are significant at the 5 per cent level. This
+confirms that slow secular convergence, not a COVID-specific artefact at one
+date, is present in the pre-period. The actual recovery estimate ($+0.016$)
+sits above every fake coefficient, but not dramatically so --- which is
+precisely why the interpretation below matters.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\textwidth]{output/figures/fig4_fake_cutoffs.png}
+  \caption{Placebo Cutoffs: Fake Post-Shock Coefficients, 2018--2019}
+  \label{fig:fakecutoffs}
+  \smallskip
+  \begin{minipage}{0.88\linewidth}
+  \small\textit{Notes:} Each point is the mothers $\times$ fake-post interaction
+  from the simple DiD of Equation~\eqref{eq:main} (single post indicator)
+  estimated on the 2018--2019 sample with a fake shock assigned to the month
+  shown. 95\% CIs, SEs clustered by state. Weights: WTFINL. Dashed line: the
+  actual recovery estimate from Table~\ref{tab:main}, Column (2).
+  \end{minipage}
+\end{figure}
+
+\paragraph{(iii) Dropping 2018 from the baseline.}
+If the 2018 drift inflates the pre-period baseline, the cleanest response is to
+remove it. Re-estimating the phase DiD with the pre-period restricted to January
+2019 -- March 2020 yields a recovery coefficient of $+0.013^{***}$
+(se $= 0.005$, $p = 0.008$); with the truly childless comparison group,
+$+0.015^{***}$ ($p = 0.007$); for married women, $+0.025^{***}$; for
+college-educated women, $+0.032^{***}$. Equally informative, the reopen
+coefficient against the 2019 baseline is $+0.002$ ($p = 0.76$): the pre-pandemic
+convergence did \emph{not} simply continue through 2020--2021. Relative to where
+mothers stood on the eve of the pandemic, nothing happened for two years, and
+convergence then resumed in 2022--2024.
+
+\paragraph{(iv) Mother-specific linear trend.}
+Finally, we add a treatment-group-specific linear time trend to the phase DiD.
+The recovery coefficient falls to $+0.009$ (se $= 0.011$) and loses
+significance; for married and college women the point estimates remain larger
+($+0.018$ and $+0.024$) but are similarly imprecise. This specification is a
+demanding and arguably over-controlling test: with 27 pre-months against 57
+post-months, a linear trend fitted jointly with phase dummies is nearly
+collinear with the recovery indicator (the standard error triples), and
+detrending is known to absorb genuine treatment effects that grow over time.
+We report it for completeness rather than as the preferred specification.
+
+\begin{table}[H]
+\centering
+\caption{Pre-Trend Battery: 2019-Only Baseline and Trend Adjustment}
+\label{tab:pretrends}
+\resizebox{\linewidth}{!}{\begin{tabular}{lccccc}
+\toprule
+ & (1) & (2) & (3) & (4) & (5) \\
+ & \makecell{All women\\2019 baseline} & \makecell{True childless\\2019 baseline} & \makecell{Married\\2019 baseline} & \makecell{College\\2019 baseline} & \makecell{Mother-specific\\linear trend} \\
+\midrule
+Mothers $\times$ Acute
+  & $0.008$ & $0.009$ & $0.021^{***}$ & $0.013$ & $0.009$ \\
+  & $(0.006)$ & $(0.006)$ & $(0.007)$ & $(0.009)$ & $(0.006)$ \\[3pt]
+Mothers $\times$ Reopen
+  & $0.002$ & $0.001$ & $0.016^{***}$ & $0.024^{***}$ & $0.001$ \\
+  & $(0.006)$ & $(0.006)$ & $(0.005)$ & $(0.008)$ & $(0.009)$ \\[3pt]
+Mothers $\times$ Recovery
+  & $0.013^{***}$ & $0.015^{***}$ & $0.025^{***}$ & $0.032^{***}$ & $0.009$ \\
+  & $(0.005)$ & $(0.005)$ & $(0.005)$ & $(0.007)$ & $(0.011)$ \\[3pt]
+Mothers $\times$ trend (per month)
+  & & & & & $0.0001$ \\
+  & & & & & $(0.0002)$ \\
+\midrule
+$N$ & $2{,}264{,}255$ & $1{,}509{,}898$ & $1{,}173{,}598$ & $868{,}839$ & $2{,}719{,}212$ \\
+$R^2$ & $0.069$ & $0.077$ & $0.076$ & $0.033$ & $0.068$ \\
+State FE & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
+Date FE  & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
+\bottomrule
+\end{tabular}}
+\smallskip\\
+\begin{minipage}{\linewidth}
+\small\textit{Notes:} LPM with state and year-month FEs, age, and education
+category FEs. Standard errors clustered by state. Weights: WTFINL. Columns
+(1)--(4): sample begins January 2019, so the pre-period baseline excludes the
+2018 drift; column (2) additionally restricts the comparison group to
+NCHILD $= 0$; columns (3)--(4) restrict to married and college-educated women
+respectively. Column (5): full 2018--2024 sample with a mother-specific linear
+monthly trend added to the baseline specification; the trend and the late-sample
+phase indicators are nearly collinear, inflating all standard errors. Estimates
+from \texttt{revision\_2026\_07/} scripts \texttt{r3} and \texttt{r5}.
+$^{*}p < 0.10$, $^{**}p < 0.05$, $^{***}p < 0.01$.
+\end{minipage}
+\end{table}
+
+\paragraph{Interpretation.}
+Taken together, these exercises support a more nuanced reading than either the
+naive causal story or a pure secular-trend story. Mothers of young children were
+converging slowly toward other women before COVID --- at roughly $+0.9$ pp per
+year, decelerating after 2018, and concentrated among married and
+college-educated mothers. Had that trend mechanically continued, mothers would
+have gained roughly $2$--$3$ pp by 2021; instead they gained nothing relative to
+the 2019 baseline until 2022. The pandemic thus \emph{interrupted} a
+pre-existing convergence. From 2022 convergence resumed, and the post-2022 gains
+are robust to dropping 2018, to the truly childless comparison group, and to
+every specification except full linear detrending, which the design lacks the
+power to distinguish. What the data cannot settle is whether the 2022--2024 pace
+exceeds what the pre-pandemic trend would have delivered by 2024 in the absence
+of COVID. The estimates should accordingly be read as measuring the
+pandemic-period \emph{path} of within-female convergence --- interrupted, then
+resumed --- rather than a pure causal effect of post-pandemic institutions on
+its level.
+
+\subsection{Falsification: Fathers of Young Children}
+
+Column~(3) of Table~\ref{tab:endogeneity} (below) reports the same phase DiD estimated on
+fathers of young children relative to men without young children
+($N = 2{,}578{,}923$, men aged 18--64). This test serves as both a falsification
+and a mechanism test. If the recovery result reflects a general household-level
+shock --- say, improved childcare availability benefiting both parents equally ---
+fathers should show symmetric positive effects. If instead the mechanism is the
+reduction in the caregiving penalty that falls specifically on \textit{mothers},
+fathers should show no corresponding pattern.
+
+The results are informative. Fathers of young children show no differential LFP
+change in the acute phase ($-0.000$, se $= 0.004$), the reopen phase ($-0.000$,
+se $= 0.003$), or the recovery ($-0.006^{*}$, se $= 0.003$). The only marginally
+significant estimate is a small \textit{negative} recovery effect of $-0.6$ pp,
+which may reflect minor within-household reallocation as mothers re-enter the
+labour force. Fathers show no positive convergence in any phase. This pattern is
+consistent with the recovery operating through the childcare burden and its
+relaxation --- rather than through a general post-COVID household income or
+selection effect --- though we cannot fully rule out other channels.
+
+\begin{table}[H]
+\centering
+\caption{Endogeneity Checks: Pre-COVID Treatment, Placebo, and Fathers DiD}
+\label{tab:endogeneity}
+\resizebox{\linewidth}{!}{\begin{tabular}{lccc}
+\toprule
+ & (1) & (2) & (3) \\
+ & Pre-COVID treatment & Placebo & Fathers DiD \\
+\midrule
+Pre-COVID mothers $\times$ Acute
+  & $0.014^{***}$ & & \\
+  & $(0.004)$ & & \\[3pt]
+Pre-COVID mothers $\times$ Reopen
+  & $0.022^{***}$ & & \\
+  & $(0.003)$ & & \\[3pt]
+Pre-COVID mothers $\times$ Recovery (Jan--Dec 2022)
+  & $0.036^{***}$ & & \\
+  & $(0.003)$ & & \\[3pt]
+Mothers $\times$ Acute (PLACEBO, fake 2018)
+  & & $0.011^{*}$ & \\
+  & & $(0.007)$ & \\[3pt]
+Mothers $\times$ Recovery (PLACEBO, fake 2018)
+  & & $0.015^{**}$ & \\
+  & & $(0.007)$ & \\[3pt]
+Fathers $\times$ Acute
+  & & & $-0.000$ \\
+  & & & $(0.004)$ \\[3pt]
+Fathers $\times$ Reopen
+  & & & $-0.000$ \\
+  & & & $(0.003)$ \\[3pt]
+Fathers $\times$ Recovery
+  & & & $-0.006^{*}$ \\
+  & & & $(0.003)$ \\[3pt]
+Age
+  & $-0.003^{***}$ & $-0.003^{***}$ & $-0.001^{***}$ \\
+  & $(0.000)$ & $(0.000)$ & $(0.000)$ \\
+\midrule
+$N$ & $2{,}017{,}905$ & $889{,}523$ & $2{,}578{,}923$ \\
+$R^2$ & $0.066$ & $0.067$ & $0.056$ \\
+State FE & \checkmark & \checkmark & \checkmark \\
+Date FE  & \checkmark & \checkmark & \checkmark \\
+\bottomrule
+\end{tabular}}
+\smallskip\\
+\begin{minipage}{\linewidth}
+\small\textit{Notes:} LPM. Column (1): treatment redefined using YNGCH to include
+only women whose youngest child was born before April 2020; sample restricted to
+2018--2022. Column (2): fake COVID shock at April 2018, sample 2018--2019 (the extract
+begins January 2018; reference window January--March 2018);
+``Acute'' = April--December 2018, ``Recovery'' = January--December 2019.
+See Section~\ref{sec:pretrends} for the full battery of twelve placebo cutoffs.
+Column (3): same
+specification as main Phase DiD estimated on men aged 18--64.
+Standard errors clustered by state. Weights: WTFINL.
+$^{*}p < 0.10$, $^{**}p < 0.05$, $^{***}p < 0.01$.
+\end{minipage}
+\end{table}
+
+% ============================================================
+\section{Robustness Checks}
+\label{sec:robustness}
+% ============================================================
+
+Table~\ref{tab:robustness} presents six robustness checks that target the
+specific vulnerabilities identified in Sections~\ref{sec:data}
+and~\ref{sec:endogeneity}: the composition of the comparison group, the breadth
+of the age window, the choice of outcome, the treatment age threshold, and the
+influence of the 2020 shock year itself.
+
+\begin{table}[H]
+\centering
+\caption{Robustness Checks}
+\label{tab:robustness}
+\resizebox{\linewidth}{!}{\begin{tabular}{lcccccc}
+\toprule
+ & (1) & (2) & (3) & (4) & (5) & (6) \\
+ & \makecell{True childless\\control} & \makecell{Older-child\\control} & \makecell{Age\\25--50} & \makecell{Employment\\outcome} & \makecell{Child $<6$\\treatment} & \makecell{Excluding\\2020} \\
+\midrule
+Mothers $\times$ Acute
+  & $0.010^{*}$ & $0.013^{**}$ & $0.013^{**}$ & $0.021^{***}$ & $0.009^{*}$ & --- \\
+  & $(0.006)$ & $(0.006)$ & $(0.006)$ & $(0.006)$ & $(0.005)$ & \\[3pt]
+Mothers $\times$ Reopen
+  & $0.003$ & $0.008$ & $0.009^{*}$ & $0.006$ & $0.003$ & $0.005$ \\
+  & $(0.005)$ & $(0.005)$ & $(0.005)$ & $(0.005)$ & $(0.005)$ & $(0.005)$ \\[3pt]
+Mothers $\times$ Recovery (2022--2024)
+  & $0.016^{***}$ & $0.015^{***}$ & $0.016^{***}$ & $0.017^{***}$ & $0.017^{***}$ & $0.017^{***}$ \\
+  & $(0.005)$ & $(0.004)$ & $(0.005)$ & $(0.004)$ & $(0.004)$ & $(0.004)$ \\
+\midrule
+$N$ & $1{,}812{,}684$ & $1{,}249{,}943$ & $1{,}501{,}875$ & $2{,}719{,}212$ & $2{,}719{,}212$ & $2{,}336{,}297$ \\
+$R^2$ & $0.076$ & $0.066$ & $0.071$ & $0.071$ & $0.068$ & $0.068$ \\
+State FE & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
+Date FE  & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
+\bottomrule
+\end{tabular}}
+\smallskip\\
+\begin{minipage}{\linewidth}
+\small\textit{Notes:} LPM with state and year-month FEs; age and education
+category FEs included; treatment main effect included but not shown. Standard
+errors clustered by state. Weights: WTFINL. Column (1): comparison group
+restricted to women with no own children in the household (NCHILD $= 0$).
+Column (2): comparison group restricted to women whose own children are all aged
+five or older. Column (3): sample restricted to women aged 25--50. Column (4):
+outcome is employment (WKSTAT 11--42) instead of LFP. Column (5): treatment
+redefined as youngest own child under six (YNGCH $\leq 5$). Column (6): 2020
+excluded entirely; the acute interaction is undefined. Estimates from
+\texttt{revision\_2026\_07/r1\_main\_revisions.R}.
+$^{*}p < 0.10$, $^{**}p < 0.05$, $^{***}p < 0.01$.
+\end{minipage}
+\end{table}
+
+\paragraph{Comparison-group composition (Columns 1--2).}
+The two checks that matter most given Section~\ref{sec:data}'s discussion: the
+recovery coefficient is $+0.016^{***}$ when mothers are compared only to women
+with \emph{no own children in the household}, and $+0.015^{***}$ when compared
+only to women whose children are all five or older. The baseline estimate of
+$+0.016^{***}$ is therefore not an artefact of pooling heterogeneous comparison
+women: the convergence appears against truly childless women and against
+older-child mothers alike.
+
+\paragraph{Age restriction (Column 3).}
+Restricting to ages 25--50 --- where treated and comparison women overlap most
+and life-cycle LFP profiles are flattest --- leaves the recovery coefficient
+unchanged ($+0.016^{***}$). The nine-year mean age difference between the groups
+does not drive the result.
+
+\paragraph{Employment outcome (Column 4).}
+Using employment rather than participation yields $+0.017^{***}$ in the
+recovery, and a larger acute coefficient ($+0.021^{***}$), consistent with
+mothers' concentration in essential and remote-compatible sectors during the
+shock itself. The convergence is not an artefact of unemployed job-seekers being
+counted as participants.
+
+\paragraph{Treatment threshold and shock year (Columns 5--6).}
+Redefining treatment as youngest child under six --- the BLS convention ---
+gives $+0.017^{***}$, and excluding 2020 entirely gives $+0.017^{***}$. Together
+with the narrow-window estimate reported in the Appendix
+($+0.014^{***}$ for 2019--2022) and the 2019-baseline estimate of
+Section~\ref{sec:pretrends} ($+0.013^{***}$), the recovery coefficient is stable
+between $+1.3$ and $+1.7$ pp across every sample and definition we have
+examined.
+
+% ============================================================
+\section{Mechanism Test: WFH Feasibility}
+\label{sec:mechanism}
+% ============================================================
+
+The Discussion argues that the she-convergence is channelled through the
+normalisation of remote and flexible work (WFH). This section tests that claim
+directly using \citet{dingel2020}'s occupation-level WFH feasibility scores.
+
+\subsection{WFH Feasibility: Concept and Classification}
+
+\citet{dingel2020} construct a binary teleworkability indicator for 968 six-digit
+O*NET--SOC occupations based on whether the physical and task requirements of
+the job can be performed from home. We aggregate these scores to 22 SOC major
+groups using a simple mean. Table~\ref{tab:wfh_class} reports the resulting
+classification, with representative occupations for each group.
+
+\begin{table}[H]
+\centering
+\caption{WFH Feasibility by SOC Major Group (Dingel--Neiman 2020)}
+\label{tab:wfh_class}
+\resizebox{\linewidth}{!}{\begin{tabular}{lllc}
+\toprule
+SOC & Occupation Group & Representative Occupations & WFH Feasible? \\
+\midrule
+\multicolumn{4}{l}{\textit{Panel A: High-WFH groups (mean teleworkable $\geq 0.50$)}} \\
+11 & Management & CEO, Operations Manager, Financial Manager & \checkmark \\
+13 & Business \& Financial Operations & Accountant, HR Specialist, Budget Analyst & \checkmark \\
+15 & Computer \& Mathematical & Software Developer, Data Scientist, Statistician & \checkmark \\
+19 & Life, Physical \& Social Science & Economist, Psychologist, Research Scientist & \checkmark \\
+21 & Community \& Social Service & Social Worker, Counselor, Case Manager & \checkmark \\
+23 & Legal & Lawyer, Paralegal, Compliance Officer & \checkmark \\
+25 & Education, Training \& Library & University Professor, Instructional Designer & \checkmark \\
+27 & Arts, Design \& Entertainment & Graphic Designer, Writer, Journalist & \checkmark \\
+41 & Sales \& Related & Insurance Agent, Real Estate Broker & \checkmark \\
+43 & Office \& Administrative Support & Secretary, Bookkeeper, Data Entry Clerk & \checkmark \\
+\midrule
+\multicolumn{4}{l}{\textit{Panel B: Low-WFH groups (mean teleworkable $< 0.50$)}} \\
+29 & Healthcare Practitioners & Registered Nurse, Physician, Dentist & $\times$ \\
+31 & Healthcare Support & Nursing Assistant, Medical Assistant & $\times$ \\
+33 & Protective Service & Police Officer, Security Guard & $\times$ \\
+35 & Food Preparation \& Service & Cook, Server, Bartender & $\times$ \\
+37 & Building \& Grounds Cleaning & Janitor, Landscaper, Housekeeper & $\times$ \\
+39 & Personal Care \& Service & Hairdresser, Childcare Worker, Fitness Trainer & $\times$ \\
+45 & Farming, Fishing \& Forestry & Farmworker, Fisherman & $\times$ \\
+47 & Construction & Carpenter, Electrician, Plumber & $\times$ \\
+49 & Installation, Maintenance \& Repair & Mechanic, HVAC Technician & $\times$ \\
+51 & Production & Assembly Line Worker, Machinist & $\times$ \\
+53 & Transportation \& Material Moving & Truck Driver, Bus Driver, Warehouse Worker & $\times$ \\
+\bottomrule
+\end{tabular}}
+\smallskip\\
+\begin{minipage}{\linewidth}
+\small\textit{Notes:} WFH feasibility scores from \citet{dingel2020}, aggregated from
+6-digit SOC to major group by simple mean. A group is classified as high-WFH if its
+mean teleworkable score $\geq 0.50$. Ten of the 22 major groups qualify. The
+classification is used to validate the education-as-proxy strategy:
+50.9\% of workers in high-WFH groups hold a bachelor's degree or above, vs
+33.3\% in low-WFH groups (IPUMS CPS, 2018--2024).
+\end{minipage}
+\end{table}
+
+\subsection{Why a Direct Test Is Necessary}
+
+The main DiD establishes that mothers gained LFP relative to women without young
+children during 2022--2024, and argues this reflects remote work normalisation.
+But this is a narrative, not evidence. The mechanism predicts a specific pattern:
+the recovery should be concentrated among mothers in high-WFH occupations, where
+the flexibility dividend was accessible, and near-zero in low-WFH occupations,
+where it was not.
+
+\subsection{Identifying Variation and Proxy Construction}
+
+The Dingel-Neiman scores are defined at the SOC level. Linking them to our CPS
+sample requires a crosswalk. \texttt{OCC2010} is the IPUMS variable that
+records each respondent's current occupation using the 2010 Census occupation
+classification scheme. We map \texttt{OCC2010} ranges to the 22 SOC major
+groups via the standard Census-to-SOC concordance (e.g., \texttt{OCC2010}
+$\in [10, 430]$ maps to SOC 11, Management), then merge the Dingel-Neiman group
+means onto the resulting SOC codes. \texttt{OCC2010} thereby serves as the
+linking variable that connects the CPS microdata to the external WFH scores.
+
+The critical limitation is that \texttt{OCC2010} is only populated for women
+who are currently employed; NILF women are assigned the code 9999 (not in
+universe). Since our outcome variable includes NILF women --- their LFP equals
+zero, which is the variation we want to explain --- splitting the DiD by
+\texttt{OCC2010} would restrict the analysis to already-employed women, collapsing
+outcome variance and making the exercise uninformative. We therefore use education
+as a proxy for WFH feasibility, motivated by the Dingel-Neiman scores.
+
+We merge the Dingel-Neiman teleworkable indicator onto CPS occupation codes via
+the Census-to-SOC crosswalk, aggregating the 6-digit SOC scores to
+22 major-group means. For employed women in our sample, we find that 50.9\% of
+those working in high-WFH occupations (mean teleworkable $\geq 0.5$) hold a
+bachelor's degree or above, compared to 33.3\% in low-WFH occupations --- a
+gap of 17.6 percentage points.\footnote{High-WFH SOC major groups:
+Management (SOC 11), Business \& Financial (13), Computer \& Mathematical (15),
+Life/Physical/Social Science (19), Community \& Social Service (21), Legal (23),
+Education (25), Arts \& Media (27), Sales (41), Office \& Admin Support (43).
+These are the groups with mean Dingel-Neiman teleworkable score $\geq 0.5$.}
+College education therefore serves as a defensible proxy for WFH feasibility:
+college-educated women are disproportionately employed in occupations where
+remote work is feasible, and this is observed for all women including NILF.
+
+\subsection{Results}
+
+Table~\ref{tab:mechanism} presents the phase DiD estimated separately for
+college-educated women (bachelor's degree or above; high-WFH proxy) and
+non-college women (low-WFH proxy) on the full sample.
+
+\begin{table}[H]
+\centering
+\caption{Mechanism Test: WFH Feasibility Proxy and the Maternal Recovery}
+\label{tab:mechanism}
+\resizebox{\linewidth}{!}{\begin{tabular}{lcc}
+\toprule
+ & (1) & (2) \\
+ & College (high-WFH proxy) & Non-college (low-WFH proxy) \\
+\midrule
+Mothers ($= 1$ if child $< 5$)
+  & $-0.124^{***}$ & $-0.080^{***}$ \\
+  & $(0.006)$ & $(0.006)$ \\[4pt]
+Mothers $\times$ Acute (Apr--Dec 2020)
+  & $0.019^{**}$ & $0.006$ \\
+  & $(0.009)$ & $(0.007)$ \\[4pt]
+Mothers $\times$ Reopen (2021)
+  & $0.030^{***}$ & $-0.013^{*}$ \\
+  & $(0.006)$ & $(0.007)$ \\[4pt]
+Mothers $\times$ Recovery (2022--2024)
+  & $0.038^{***}$ & $0.000$ \\
+  & $(0.006)$ & $(0.005)$ \\[4pt]
+\midrule
+$N$ & $1{,}030{,}168$ & $1{,}689{,}044$ \\
+$R^2$ & $0.033$ & $0.042$ \\
+State FE & \checkmark & \checkmark \\
+Date FE  & \checkmark & \checkmark \\
+\bottomrule
+\end{tabular}}
+\smallskip\\
+\begin{minipage}{\linewidth}
+\small\textit{Notes:} LPM with state and year-month FEs. Age and education
+category fixed effects included. SEs clustered by state. Weights: WTFINL.
+Full sample ($N = 2{,}719{,}212$). College = EDUC $\geq 111$ (bachelor's degree
+or above, IPUMS). WFH proxy validation: 50.9\% of workers in high-WFH
+occupations (Dingel-Neiman mean teleworkable $\geq 0.5$) are college-educated
+vs 33.3\% in low-WFH occupations.
+$^{*}p < 0.10$, $^{**}p < 0.05$, $^{***}p < 0.01$.
+\end{minipage}
+\end{table}
+
+The results are consistent with the remote work mechanism. Among
+college-educated women (Column~1), the recovery coefficient is
+$+0.038^{***}$ (se $= 0.006$) --- more than twice the baseline estimate of
+$+0.016^{***}$ and highly significant. College-educated mothers gained
+roughly 3.8 percentage points of LFP relative to college-educated women without
+young children during 2022--2024. Among non-college women (Column~2), the
+recovery coefficient is $+0.000$ (se $= 0.005$), indistinguishable from zero.
+Mothers in the low-WFH-proxy group showed no convergence relative to non-college
+women without young children.
+
+Because the two columns compare different women, we also estimate a triple
+difference on the full sample --- mother $\times$ phase $\times$ college, with
+all lower-order interactions --- which nests both groups in one specification.
+The triple interaction for the recovery phase is $+0.036^{***}$ (se $= 0.008$,
+$p < 0.001$), while the mother $\times$ recovery term for non-college women is
+$+0.001$ (se $= 0.005$): within a single model, the entire recovery accrues to
+college-educated mothers. The same caveat from
+Section~\ref{sec:pretrends} applies in miniature --- college mothers also
+exhibit the largest pre-pandemic drift --- but the 2019-baseline estimate for
+college women remains $+0.032^{***}$, so the education gradient is not a 2018
+artefact.
+
+This pattern is precisely what the remote work mechanism predicts. The
+flexibility dividend was accessible only to mothers in remote-compatible
+occupations --- predominantly college-educated women in management, education,
+business, and technology --- and generated no discernible change in LFP for
+mothers in face-to-face service and production occupations.
+
+Three limitations apply to this test. Education is a proxy rather than a direct measure of WFH feasibility: the correlation is meaningful but imperfect. The education split also changes the comparison group --- college-educated women without young children in Column~(1) and their non-college counterparts in Column~(2) --- a concern the triple difference addresses. And the test is indirect by construction: we are checking whether the LFP recovery is larger where the mechanism should operate, not directly measuring remote work uptake.
+
+\subsection{Direct Evidence on Telework}
+\label{sec:telework}
+
+Beginning in October 2022, the CPS records hours worked from home (TELWRKHR),
+allowing a direct --- though post-treatment and employed-only --- look at
+telework by motherhood status. Among employed women from October 2022 to
+December 2024 ($N = 551{,}983$), 25.4 per cent of mothers with children under
+five teleworked in the survey week, against 22.0 per cent of women without young
+children. Conditional on age, education, state, and month, the gap is
+$+4.0$ percentage points (se $= 0.5$, $p < 0.001$). The gap is present within
+both education groups (raw: $+3.1$ pp among college-educated women, $+1.1$ pp
+among non-college women), consistent with mothers disproportionately using
+remote work where it is available. On the intensive margin the sign reverses:
+conditional on teleworking at all, mothers work slightly \emph{fewer} telework
+hours than other teleworking women ($-0.38$ hours, se $= 0.19$, $p = 0.045$;
+raw means 27.2 vs.\ 28.1) --- consistent with telework being used to accommodate
+caregiving rather than to extend hours.
+
+These comparisons are descriptive: they condition on employment, cover only the
+recovery period (the CPS telework module does not exist earlier, so no
+pre-pandemic benchmark is possible), and cannot speak to the counterfactual
+telework access of non-participating women. They nonetheless provide the most
+direct evidence available in our data that mothers of young children
+differentially take up remote work --- the extensive-margin behaviour the
+flexibility mechanism requires.
+
+% ============================================================
+\section{Discussion}
+\label{sec:discussion}
+% ============================================================
+
+\subsection{What Drives the She-Convergence?}
+
+We argue the recovery is best explained by the structural normalisation of remote
+and flexible work, as predicted by \citet{goldin2022}. The timing is consistent: the effect emerges from 2022 onward, when remote work had become an enduring feature of professional employment rather than a crisis response. The concentration in married mothers ($+3.1$ pp) is also consistent: \citet{mongey2021} show that WFH access is stratified by education and income, with the occupations requiring the least physical presence being disproportionately better-paid and more educated --- precisely the profile of married mothers in our sample. And the telework evidence of Section~\ref{sec:telework} shows the required behaviour directly: employed mothers of young children are 4 percentage points more likely to work from home than other employed women in 2022--2024.
+
+The married/non-married asymmetry is the most direct evidence against several alternative explanations. If improved childcare supply were driving the result, non-married mothers --- who bear the greater caregiving burden without partner support --- should benefit at least as much as married mothers. They do not. External evidence points in the same direction: \citet{harrington2025} find that a 10 percentage point increase in WFH feasibility raises mothers' employment by 0.78 pp, and \citet{hansen2024} show that school reopening gains accrued to married mothers with zero effects for single mothers or childless women.
+
+Two further alternative mechanisms are difficult to reconcile with the fathers' DiD. If improved childcare supply were responsible, fathers should show symmetric positive effects, since better childcare benefits both parents. If a general post-COVID income or wealth effect were responsible, the same logic applies, and neither mechanism would predict the married/non-married asymmetry. Fathers show zero differential LFP change in all three phases. The recovery is mother-specific and concentrated in exactly the group with occupational access to schedule flexibility, consistent with the reduction in the fixed cost of employment that \citet{goldin2022} identifies as the binding constraint of ``greedy jobs.'' The small negative coefficient for fathers in the recovery ($-0.006^{*}$) may reflect minor within-household reallocation as mothers re-enter, but the effect is economically negligible ($-0.6$ pp).
+
+The alternative explanation we cannot dismiss is the one documented in
+Section~\ref{sec:pretrends}: secular convergence. Married and college-educated
+mothers were already gaining on their childless counterparts before the pandemic,
+plausibly reflecting longer-run forces --- rising maternal attachment among
+educated women, delayed and more selected fertility, or the gradual spread of
+flexible work that predates COVID. Under this reading, the pandemic did not
+create the convergence; it interrupted a convergence already under way, and the
+2022--2024 gains represent its resumption. The two explanations are not mutually
+exclusive --- the pre-2020 growth of flexible work and its post-2021
+normalisation are arguably the same structural force at different intensities ---
+but they carry different counterfactuals, and our design cannot separate them.
+What the design does establish is the path: no differential maternal penalty
+during the acute shock, stagnation relative to trend through 2021, and renewed,
+sharply unequal convergence from 2022.
+
+\subsection{Policy Implications}
+
+The distributional finding has direct policy implications. Non-married mothers --- among the most economically vulnerable households in the sample --- received no flexibility dividend. Three interventions follow: childcare subsidies targeted at single-parent households; schedule predictability legislation requiring employers in retail and food service to post shifts in advance and limit last-minute cancellations; and portable benefits and paid leave extended to part-time and gig workers. Each addresses a distinct barrier that currently separates single mothers from the labour market gains that married professional mothers have already realised.
+
+The recovery concentrated in married professional mothers also reflects a broader pattern: the structural gains from remote work accrued to those who already held labour market advantages before the pandemic. Without active intervention, this risks widening within-female inequality rather than closing it.
+
+\subsection{Limitations}
+
+\paragraph{Cross-sectional data.}
+The CPS is a repeated cross-section, not a panel. Our estimates capture changes in
+group composition rather than individual LFP transitions. We cannot observe whether
+a specific woman left and subsequently returned to the labour force; we can only
+measure the share of each group that participates at each point in time. Individual
+transition matrices --- entry, exit, re-entry rates --- would provide a richer
+picture but require panel data unavailable in the basic monthly CPS.
+
+\paragraph{Treatment variable definition.}
+NCHLT5 counts own children under five at the time of survey. It is slightly narrower than a ``children under six'' measure, generating conservative (downward) attenuation bias. It is also dynamic: the same woman exits the treatment group as her children age, and post-COVID fertility decisions create endogenous composition shifts as documented in Section~\ref{sec:endogeneity}. The pre-COVID treatment fix addresses the composition concern and finds the main result robust.
+
+\paragraph{Parallel trends assumption.}
+Identification requires that mothers and women without young children would have
+followed the same LFP path absent COVID-19. Section~\ref{sec:pretrends} shows
+this holds only approximately: a differential convergence of roughly $+0.9$ pp
+per year was under way before the pandemic, concentrated in 2018 and among
+married and college-educated mothers. The recovery estimate survives dropping
+2018 from the baseline ($+1.3$ pp, $p < 0.01$) but not full linear detrending,
+which the design lacks power to support. Readers should interpret the estimates
+as the pandemic-period path of within-female convergence relative to a
+no-differential-trend benchmark, with the understanding that part of the
+2022--2024 gain may represent resumption of the pre-existing trend rather than
+a new post-pandemic effect.
+
+\paragraph{Mechanism.}
+Section~\ref{sec:mechanism} tests the remote work channel using
+\citet{dingel2020} WFH feasibility scores merged onto OCC2010 via the standard
+Census-to-SOC crosswalk. The test uses education as a full-sample WFH proxy
+(since OCC2010 is unobserved for NILF women), and finds a recovery coefficient
+of $+0.038^{***}$ for college-educated mothers and $+0.000$ for non-college
+mothers --- consistent with the mechanism. This remains an indirect test:
+the correlation between education and WFH feasibility is real but imperfect,
+and we are testing whether the pattern is consistent with the mechanism rather
+than directly measuring remote work uptake.
+
+\paragraph{Comparison group composition.}
+Women without young children aged 18--64 are a heterogeneous group: the set
+includes 20-year-olds who have not yet had children, mothers of school-age
+children, and 60-year-olds whose children have left home, with structurally
+different LFP dynamics in each subgroup. Section~\ref{sec:robustness} addresses
+this directly: the recovery estimate is essentially unchanged when the
+comparison group is restricted to truly childless women, to older-child mothers,
+or when the sample is restricted to ages 25--50. Residual compositional drift
+within the comparison group --- for instance, increasingly selected childless
+women as fertility is delayed --- cannot be fully excluded, but would have to
+operate nearly identically across these very different comparison sets to
+explain the results.
+
+\paragraph{Temporal scope of the endogeneity check.}
+The pre-COVID treatment fix (Section~\ref{sec:endogeneity}) is necessarily restricted
+to 2018--2022, because children born before 2020 age out of the NCHLT5 under-five
+universe by 2024--2025. This means the fertility endogeneity check covers only the
+first year of the recovery phase (2022), not the full 2022--2024 window where
+convergence is strongest. We cannot rule out that the 2023--2024 segment of the
+recovery is more exposed to compositional change in the treatment group than the
+check can address. Readers should interpret the pre-COVID robustness result as
+evidence for the beginning of the recovery, with the later segment resting primarily
+on the parallel trends assumption and the event study.
+
+% ============================================================
+\section{Conclusion}
+\label{sec:conclusion}
+% ============================================================
+
+The COVID-19 she-cession gave way to a she-convergence --- but only for some women.
+Using 84 monthly waves of CPS data covering 2.7 million women across the United
+States from January 2018 through December 2024, we find that mothers of young
+children gained 1.6 percentage points of LFP relative to women without young
+children during 2022--2024, narrowing roughly one-quarter of the pre-existing
+participation gap. The estimate is stable between $+1.3$ and $+1.7$ pp across
+comparison groups (including truly childless women), age windows, outcome
+definitions, treatment thresholds, and baseline periods. The convergence is
+robust in this sense --- and deeply unequal.
+
+The within-female she-cession --- comparing mothers of young children to other
+women rather than women to men --- was milder and shorter-lived than the dominant
+narrative suggests. During the acute phase, childcare burden, financial
+necessity, and industry composition differences roughly cancelled each other out,
+producing a near-zero differential within the female sample. The she-cession was
+primarily a gender-level phenomenon; within the female population, the initial
+shock was approximately symmetric.
+
+The recovery is consistent with \citet{goldin2022}'s forward-looking prediction.
+When remote and flexible work became structurally embedded after 2021, the
+marginal cost of combining employment and motherhood fell, and maternal
+participation rose. The recovery coefficient is $+3.8$ pp for college-educated
+mothers and zero for non-college mothers --- a triple difference of $+3.6$ pp
+($p < 0.001$) that aligns with WFH feasibility as proxied by education --- and
+employed mothers of young children are 4 pp more likely to telework than other
+employed women in 2022--2024. One caveat qualifies the causal reading: mothers
+were already converging slowly toward other women before the pandemic, in the
+same married and college-educated groups. The pandemic interrupted that
+convergence for two years; from 2022 it resumed. Whether the post-2022 pace
+exceeds what the pre-existing trend would have delivered cannot be settled by
+our design, and we present the recovery as the resumption --- possibly the
+acceleration --- of a structural convergence, not as a windfall created from
+nothing by the pandemic.
+
+The recovery is also unequal. It is concentrated in married mothers ($+3.1$ pp,
+$p < 0.001$) with access to remote-compatible occupations and partner income.
+Non-married mothers show no significant recovery and lost ground in 2021
+($-0.029^{***}$). Fathers show no corresponding effects in any phase, which is
+difficult to reconcile with general household-level explanations.
+
+The post-pandemic flexibility dividend was distributed unequally across the female labour force. Without active intervention --- expanded childcare subsidies, schedule predictability legislation, portable benefits for non-standard workers --- the gap between professional married mothers and single mothers in precarious employment will not close on its own. Panel data tracking individual women's labour force transitions would allow direct tests of the re-entry mechanism this paper can only infer from cross-sectional evidence, and would sharpen the policy case for where intervention is needed most.
+
+\newpage
+
+% ============================================================
+% REFERENCES
+% ============================================================
+
+\begin{thebibliography}{99}
+
+\bibitem[Alon et~al.(2022)]{alon2022}
+Alon, T., Coskun, S., Doepke, M., Koll, D., and Tertilt, M. (2022).
+\newblock From mancession to shecession: Women's employment in regular and pandemic recessions.
+\newblock \textit{NBER Macroeconomics Annual}, 36:83--151.
+
+\bibitem[Albanesi and Kim(2021)]{albanesi2021}
+Albanesi, S. and Kim, J. (2021).
+\newblock The gendered impact of the {COVID-19} recession on the {US} labor market.
+\newblock \textit{NBER Working Paper} No.~28582.
+\newblock National Bureau of Economic Research, Cambridge, MA.
+
+\bibitem[Alon et~al.(2020)]{alon2020}
+Alon, T., Doepke, M., Olmstead-Rumsey, J., and Tertilt, M. (2020).
+\newblock The impact of {COVID-19} on gender equality.
+\newblock \textit{NBER Working Paper} No.~26769.
+\newblock National Bureau of Economic Research, Cambridge, MA.
+
+\bibitem[Bluedorn et~al.(2021)]{bluedorn2021}
+Bluedorn, J., Caselli, F., Hansen, N.-J., Shibata, I., and Tavares, M.~M. (2021).
+\newblock Gender and employment in the {COVID-19} recession: Evidence on ``she-cessions.''
+\newblock \textit{IMF Working Paper} No.~2021/114.
+\newblock International Monetary Fund, Washington, DC.
+
+\bibitem[Bailey et~al.(2022)]{bailey2022}
+Bailey, M.~J., Currie, J., and Schwandt, H. (2022).
+\newblock The {Covid-19} baby bump: The unexpected increase in {US} fertility rates in response to the pandemic.
+\newblock \textit{NBER Working Paper} No.~30569.
+\newblock National Bureau of Economic Research, Cambridge, MA.
+
+\bibitem[Blau and Kahn(2017)]{blaukahn2017}
+Blau, F.~D. and Kahn, L.~M. (2017).
+\newblock The gender wage gap: Extent, trends, and explanations.
+\newblock \textit{Journal of Economic Literature}, 55(3):789--865.
+
+\bibitem[Collins et~al.(2021)]{collins2021}
+Collins, C., Landivar, L.~C., Ruppanner, L., and Scarborough, W.~J. (2021).
+\newblock {COVID-19} and the gender gap in work hours.
+\newblock \textit{Gender, Work and Organization}, 28(S1):101--112.
+
+\bibitem[Cortes and Forsythe(2023)]{cortes2023}
+Cortes, G.~M. and Forsythe, E. (2023).
+\newblock Heterogeneous labor market impacts of the {COVID-19} pandemic.
+\newblock \textit{ILR Review}, 76(1):30--55.
+
+\bibitem[Dingel and Neiman(2020)]{dingel2020}
+Dingel, J.~I. and Neiman, B. (2020).
+\newblock How many jobs can be done at home?
+\newblock \textit{Journal of Public Economics}, 189:104235.
+
+\bibitem[Furman et~al.(2021)]{furman2021}
+Furman, J., Kearney, M.~S., and Powell, W. (2021).
+\newblock The role of childcare challenges in the {US} jobs market recovery during the {COVID-19} pandemic.
+\newblock \textit{NBER Working Paper} No.~28934.
+\newblock National Bureau of Economic Research, Cambridge, MA.
+
+\bibitem[Flood et~al.(2024)]{ipums2024}
+Flood, S., King, M., Rodgers, R., Ruggles, S., Warren, J.~R., and Westberry, D. (2024).
+\newblock \textit{{IPUMS CPS: Version 11.0}}.
+\newblock Minneapolis, MN: IPUMS.
+\newblock \url{https://doi.org/10.18128/D030.V11.0}
+
+\bibitem[Hansen et~al.(2024)]{hansen2024}
+Hansen, B., Sabia, J.~J., and Schaller, J. (2024).
+\newblock Schools, job flexibility, and married women's labor supply.
+\newblock \textit{Journal of Human Resources}.
+\newblock Online first. DOI: 10.3368/jhr.0822-12507R1.
+
+\bibitem[Harrington and Kahn(2025)]{harrington2025}
+Harrington, E. and Kahn, M.~E. (2025).
+\newblock Has the rise of work from home reduced the motherhood penalty in the labor market?
+\newblock \textit{NBER Working Paper} No.~34147.
+\newblock National Bureau of Economic Research, Cambridge, MA.
+
+\bibitem[Kearney and Levine(2022)]{kearney2022}
+Kearney, M.~S. and Levine, P.~B. (2022).
+\newblock The {US} {COVID-19} baby bust and rebound.
+\newblock \textit{NBER Working Paper} No.~30000.
+\newblock National Bureau of Economic Research, Cambridge, MA.
+
+\bibitem[Kleven et~al.(2019)]{kleven2019}
+Kleven, H., Landais, C., and Sogaard, J.~E. (2019).
+\newblock Children and gender inequality: Evidence from {Denmark}.
+\newblock \textit{American Economic Journal: Applied Economics}, 11(4):181--209.
+
+\bibitem[Goldin(2014)]{goldin2014}
+Goldin, C. (2014).
+\newblock A grand gender convergence: Its last chapter.
+\newblock \textit{American Economic Review}, 104(4):1091--1119.
+
+\bibitem[Lundberg(1985)]{lundberg1985}
+Lundberg, S. (1985).
+\newblock The added worker effect.
+\newblock \textit{Journal of Labor Economics}, 3(1):11--37.
+
+\bibitem[Mongey et~al.(2021)]{mongey2021}
+Mongey, S., Pilossoph, L., and Weinberg, A. (2021).
+\newblock Which workers bear the burden of social distancing?
+\newblock \textit{Journal of Economic Inequality}, 19(3):509--526.
+
+\bibitem[Goldin(2022)]{goldin2022}
+Goldin, C. (2022).
+\newblock Understanding the economic impact of {COVID-19} on women.
+\newblock \textit{NBER Working Paper} No.~29765.
+\newblock National Bureau of Economic Research, Cambridge, MA.
+
+\end{thebibliography}
+
+\section*{Statement on use of Artificial Intelligence}
+During the preparation of this paper we used Claude.ai to assist us in building our models, interpret data, and help us with drafting in \LaTeX. After using this tool, we reviewed and edited the content enough to take full responsibility for this paper.
+
+
+\newpage
+% ============================================================
+\appendix
+\section*{Appendix: All Regression Specifications}
+\addcontentsline{toc}{section}{Appendix: All Regression Specifications}
+\label{sec:appendix}
+% ============================================================
+
+Table~\ref{tab:appendix_all} collects the treatment-interaction coefficients
+from every specification in the paper in a single place. Rows correspond to the
+key interaction terms; columns correspond to the eight specifications across
+the main results (Section~\ref{sec:results}), robustness (Section~\ref{sec:robustness}),
+endogeneity checks (Section~\ref{sec:endogeneity}), and mechanism tests
+(Section~\ref{sec:mechanism}).
+
+\begin{table}[H]
+\centering
+\caption{All Regression Specifications: Treatment Interaction Coefficients}
+\label{tab:appendix_all}
+\resizebox{\linewidth}{!}{\begin{tabular}{lcccccccc}
+\toprule
+ & (1) & (2) & (3) & (4) & (5) & (6) & (7) & (8) \\
+ & \makecell{Simple\\DiD} & \makecell{Phase\\DiD} & \makecell{Married\\mothers} & \makecell{Non-married\\mothers} & \makecell{Narrow\\2019--22} & \makecell{College\\(WFH $\uparrow$)} & \makecell{Non-coll.\\(WFH $\downarrow$)} & \makecell{Fathers\\(falsif.)} \\
+\midrule
+Mothers (base)
+  & $-0.097^{***}$ & $-0.097^{***}$ & $-0.170^{***}$ & $0.013^{**}$
+  & $-0.094^{***}$ & $-0.124^{***}$ & $-0.080^{***}$ & --- \\
+  & $(0.005)$ & $(0.005)$ & $(0.006)$ & $(0.005)$
+  & $(0.005)$ & $(0.006)$ & $(0.006)$ & \\[3pt]
+$\times$ Post-COVID
+  & $0.013^{***}$ & & & & & & & \\
+  & $(0.003)$ & & & & & & & \\[3pt]
+$\times$ Acute (Apr--Dec 2020)
+  & & $0.011^{*}$ & $0.027^{***}$ & $-0.019^{*}$
+  & $0.008$ & $0.019^{**}$ & $0.006$ & $-0.000$ \\
+  & & $(0.006)$ & $(0.007)$ & $(0.010)$
+  & $(0.006)$ & $(0.009)$ & $(0.007)$ & $(0.004)$ \\[3pt]
+$\times$ Reopen (2021)
+  & & $0.005$ & $0.022^{***}$ & $-0.029^{***}$
+  & $0.002$ & $0.030^{***}$ & $-0.013^{*}$ & $-0.000$ \\
+  & & $(0.005)$ & $(0.005)$ & $(0.008)$
+  & $(0.006)$ & $(0.006)$ & $(0.007)$ & $(0.003)$ \\[3pt]
+$\times$ Recovery (2022--2024)
+  & & $0.016^{***}$ & $0.031^{***}$ & $-0.011$
+  & $0.014^{***}$ & $0.038^{***}$ & $0.000$ & $-0.006^{*}$ \\
+  & & $(0.004)$ & $(0.005)$ & $(0.007)$
+  & $(0.005)$ & $(0.006)$ & $(0.005)$ & $(0.003)$ \\
+\midrule
+Sample & Full & Full & Married & Non-marr. & 2019--22 & College & Non-coll. & Men \\
+$N$ & $2{,}719{,}212$ & $2{,}719{,}212$ & $1{,}410{,}284$ & $1{,}308{,}928$ & $1{,}562{,}948$ & $1{,}030{,}168$ & $1{,}689{,}044$ & $2{,}578{,}923$ \\
+State FE & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
+Date FE  & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
+\bottomrule
+\end{tabular}}
+\smallskip\\
+\begin{minipage}{\linewidth}
+\small\textit{Notes:} All specifications are LPMs with state and year-month FEs,
+age controls, and education category FEs. Standard errors clustered by state in
+parentheses. Weights: WTFINL. Columns~(1)--(5): treatment = \texttt{has\_young\_child}
+(NCHLT5 $>0$). Columns~(6)--(7): sample split by EDUC $\geq 111$ (college)
+vs.\ EDUC $< 111$ (non-college); treatment variable same. Column~(8): sample
+restricted to men aged 18--64; treatment = fathers with NCHLT5 $>0$ vs.\
+men without young children. Column~(5) restricts to 2019--2022. ``---'' indicates coefficient
+not reported (Fathers regression uses same \texttt{has\_young\_child} variable
+but the base effect absorbs differently across samples).
+$^{*}p<0.10$, $^{**}p<0.05$, $^{***}p<0.01$.
+\end{minipage}
+\end{table}
+
+\bigskip
+\noindent Table~\ref{tab:appendix_endo} replicates Table~\ref{tab:endogeneity} in full
+for completeness.
+
+\begin{table}[H]
+\centering
+\caption{Endogeneity Checks (Full Table, replicated from Section~\ref{sec:endogeneity})}
+\label{tab:appendix_endo}
+\resizebox{\linewidth}{!}{\begin{tabular}{lccc}
+\toprule
+ & (1) & (2) & (3) \\
+ & Pre-COVID treatment & Placebo & Fathers DiD \\
+\midrule
+Pre-COVID mothers $\times$ Acute
+  & $0.014^{***}$ & & \\
+  & $(0.004)$ & & \\[3pt]
+Pre-COVID mothers $\times$ Reopen
+  & $0.022^{***}$ & & \\
+  & $(0.003)$ & & \\[3pt]
+Pre-COVID mothers $\times$ Recovery (Jan--Dec 2022)
+  & $0.036^{***}$ & & \\
+  & $(0.003)$ & & \\[3pt]
+Mothers $\times$ Acute (PLACEBO, fake 2018)
+  & & $0.011^{*}$ & \\
+  & & $(0.007)$ & \\[3pt]
+Mothers $\times$ Recovery (PLACEBO, fake 2018)
+  & & $0.015^{**}$ & \\
+  & & $(0.007)$ & \\[3pt]
+Fathers $\times$ Acute
+  & & & $-0.000$ \\
+  & & & $(0.004)$ \\[3pt]
+Fathers $\times$ Reopen
+  & & & $-0.000$ \\
+  & & & $(0.003)$ \\[3pt]
+Fathers $\times$ Recovery
+  & & & $-0.006^{*}$ \\
+  & & & $(0.003)$ \\[3pt]
+Age
+  & $-0.003^{***}$ & $-0.003^{***}$ & $-0.001^{***}$ \\
+  & $(0.000)$ & $(0.000)$ & $(0.000)$ \\
+\midrule
+$N$ & $2{,}017{,}905$ & $889{,}523$ & $2{,}578{,}923$ \\
+$R^2$ & $0.066$ & $0.067$ & $0.056$ \\
+State FE & \checkmark & \checkmark & \checkmark \\
+Date FE  & \checkmark & \checkmark & \checkmark \\
+\bottomrule
+\end{tabular}}
+\smallskip\\
+\begin{minipage}{\linewidth}
+\small\textit{Notes:} LPM. Column (1): treatment redefined using YNGCH to include
+only women whose youngest child was born before April 2020; sample restricted to
+2018--2022. Column (2): fake COVID shock at April 2018, sample 2018--2019 (the extract
+begins January 2018; reference window January--March 2018);
+``Acute'' = April--December 2018, ``Recovery'' = January--December 2019.
+See Section~\ref{sec:pretrends} for the full battery of twelve placebo cutoffs.
+Column (3): same
+specification as main Phase DiD estimated on men aged 18--64.
+Standard errors clustered by state. Weights: WTFINL.
+$^{*}p < 0.10$, $^{**}p < 0.05$, $^{***}p < 0.01$.
+\end{minipage}
+\end{table}
+
+\end{document}

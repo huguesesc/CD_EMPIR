@@ -1,0 +1,36 @@
+
+\begingroup
+\centering
+\begin{tabular}{lccc}
+   \tabularnewline \midrule \midrule
+   Dependent Variable: & \multicolumn{3}{c}{lfp}\\
+                                          & Baseline        & True childless  & Older-child ctrl \\   
+   Model:                                 & (1)             & (2)             & (3)\\  
+   \midrule
+   \emph{Variables}\\
+   has\_young\_child                      & -0.0971$^{***}$ & -0.0764$^{***}$ & -0.1476$^{***}$\\   
+                                          & (0.0048)        & (0.0049)        & (0.0055)\\   
+   AGE                                    & -0.0030$^{***}$ & -0.0033$^{***}$ & -0.0040$^{***}$\\   
+                                          & (0.0002)        & (0.0003)        & (0.0002)\\   
+   has\_young\_child $\times$ acute       & 0.0111$^{*}$    & 0.0103$^{*}$    & 0.0129$^{**}$\\   
+                                          & (0.0055)        & (0.0056)        & (0.0061)\\   
+   has\_young\_child $\times$ reopen      & 0.0046          & 0.0026          & 0.0075\\   
+                                          & (0.0050)        & (0.0050)        & (0.0054)\\   
+   has\_young\_child $\times$ recovery    & 0.0160$^{***}$  & 0.0163$^{***}$  & 0.0154$^{***}$\\   
+                                          & (0.0041)        & (0.0045)        & (0.0044)\\   
+   \midrule
+   \emph{Fixed-effects}\\
+   statefip\_f                            & Yes             & Yes             & Yes\\  
+   date                                   & Yes             & Yes             & Yes\\  
+   \midrule
+   \emph{Fit statistics}\\
+   Observations                           & 2,719,212       & 1,812,684       & 1,249,943\\  
+   R$^2$                                  & 0.068           & 0.076           & 0.066\\  
+   Within R$^2$                           & 0.063           & 0.071           & 0.059\\  
+   \midrule \midrule
+   \multicolumn{4}{l}{\emph{Clustered (statefip\_f) standard-errors in parentheses}}\\
+   \multicolumn{4}{l}{\emph{Signif. Codes: ***: 0.01, **: 0.05, *: 0.1}}\\
+\end{tabular}
+\par\endgroup
+
+
